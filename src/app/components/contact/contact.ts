@@ -1,6 +1,7 @@
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { TranslationService } from '../../services/translation.service';
 
 interface ContactInfo {
   icon: string;
@@ -9,75 +10,62 @@ interface ContactInfo {
   link?: string;
   description: string;
 }
+
 @Component({
   selector: 'app-contact',
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
-export class Contact implements OnInit {
+export class Contact {
+  private readonly fb = inject(FormBuilder);
+  readonly i18n = inject(TranslationService);
+
   contactForm: FormGroup;
   isSubmitting = false;
   submitSuccess = false;
   submitError = false;
 
-  contactInfo: ContactInfo[] = [
-    {
-      icon: 'fas fa-envelope',
-      title: 'Email',
-      value: 'eya.elgharbi.pro@gmail.com',
-      link: 'mailto:eya.elgharbi.pro@gmail.com',
-      description: 'Envoyez-moi un email à tout moment'
-    },
-    {
-      icon: 'fas fa-phone',
-      title: 'Téléphone',
-      value: '+216 26 087 318',
-      link: 'tel:+21626087318',
-      description: 'Appelez-moi du lundi au vendredi'
-    },
-    {
-      icon: 'fas fa-map-marker-alt',
-      title: 'Localisation',
-      value: 'Tunis',
-      description: ''
-    },
-    {
-      icon: 'fas fa-clock',
-      title: 'Disponibilité',
-      value: 'Temps plein',
-      description: 'Ouvert à de nouvelles opportunités'
-    }
-  ];
+  readonly contactInfo = computed<ContactInfo[]>(() => {
+    const info = this.i18n.t().contact.info;
+    return [
+      {
+        icon: 'fas fa-envelope',
+        title: info.emailTitle,
+        value: 'eya.elgharbi.pro@gmail.com',
+        link: 'mailto:eya.elgharbi.pro@gmail.com',
+        description: info.emailDesc
+      },
+      {
+        icon: 'fas fa-phone',
+        title: info.phoneTitle,
+        value: '+216 26 087 318',
+        link: 'tel:+21626087318',
+        description: info.phoneDesc
+      },
+      {
+        icon: 'fas fa-map-marker-alt',
+        title: info.locationTitle,
+        value: info.locationValue,
+        description: info.locationDesc
+      },
+      {
+        icon: 'fas fa-clock',
+        title: info.availabilityTitle,
+        value: info.availabilityValue,
+        description: info.availabilityDesc
+      }
+    ];
+  });
 
   socialLinks = [
-    {
-      icon: 'fab fa-github',
-      url: 'https://github.com/Eya480',
-      label: 'GitHub',
-      color: '#333'
-    },
-    {
-      icon: 'fab fa-linkedin',
-      url: 'https://www.linkedin.com/in/eyaelgharbi/',
-      label: 'LinkedIn',
-      color: '#0077b5'
-    },
-    {
-      icon: 'fab fa-facebook',
-      url: 'https://www.facebook.com/eya.gharbi.237458/',
-      label: 'Facebook',
-      color: '#1da1f2'
-    },
-    {
-      icon: 'fab fa-discord',
-      url: 'https://discord.com/users/fiery_puppy_42062',
-      label: 'Discord',
-      color: '#5865f2'
-    }
+    { icon: 'fab fa-github',   url: 'https://github.com/Eya480',                    label: 'GitHub',   color: '#333' },
+    { icon: 'fab fa-linkedin', url: 'https://www.linkedin.com/in/eyaelgharbi/',     label: 'LinkedIn', color: '#0077b5' },
+    { icon: 'fab fa-facebook', url: 'https://www.facebook.com/eya.gharbi.237458/',  label: 'Facebook', color: '#1da1f2' },
+    { icon: 'fab fa-discord',  url: 'https://discord.com/users/fiery_puppy_42062',  label: 'Discord',  color: '#5865f2' }
   ];
 
-  constructor(private fb: FormBuilder) {
+  constructor() {
     this.contactForm = this.fb.group({
       name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
       email: ['', [Validators.required, Validators.email]],
@@ -86,22 +74,18 @@ export class Contact implements OnInit {
     });
   }
 
-  ngOnInit(): void {}
-
   onSubmit(): void {
     if (this.contactForm.valid && !this.isSubmitting) {
       this.isSubmitting = true;
       this.submitError = false;
-      
-      // Simulation d'envoi d'email
-      console.log('Formulaire soumis:', this.contactForm.value);
-      
+
+      console.log('Form submitted:', this.contactForm.value);
+
       setTimeout(() => {
         this.isSubmitting = false;
         this.submitSuccess = true;
         this.contactForm.reset();
-        
-        // Cacher le message de succès après 5 secondes
+
         setTimeout(() => {
           this.submitSuccess = false;
         }, 5000);
@@ -120,16 +104,15 @@ export class Contact implements OnInit {
 
   getFieldError(field: string): string {
     const control = this.contactForm.get(field);
+    const errors = this.i18n.t().contact.errors;
     if (control?.errors && control.touched) {
-      if (control.errors['required']) return 'Ce champ est requis';
-      if (control.errors['email']) return 'Format d\'email invalide';
+      if (control.errors['required']) return errors.required;
+      if (control.errors['email']) return errors.email;
       if (control.errors['minlength']) {
-        const requiredLength = control.errors['minlength'].requiredLength;
-        return `Minimum ${requiredLength} caractères`;
+        return errors.minLength.replace('{n}', String(control.errors['minlength'].requiredLength));
       }
       if (control.errors['maxlength']) {
-        const requiredLength = control.errors['maxlength'].requiredLength;
-        return `Maximum ${requiredLength} caractères`;
+        return errors.maxLength.replace('{n}', String(control.errors['maxlength'].requiredLength));
       }
     }
     return '';
@@ -140,9 +123,7 @@ export class Contact implements OnInit {
     return !!(control && control.invalid && control.touched);
   }
 
-  // Méthode pour télécharger le CV
   downloadCV(): void {
-    // Simuler le téléchargement du CV
     const link = document.createElement('a');
     link.href = 'assets/cv_EyaGHARBI.pdf';
     link.download = 'CV_EyaGHARBI.pdf';

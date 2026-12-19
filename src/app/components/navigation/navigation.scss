@@ -1,28 +1,15 @@
-@use "sass:color";
-
-// ─── Tokens ──────────────────────────────────────────────────────
-$navy:       #0f172a;
-$blue:       #3b82f6;
-$violet:     #8b5cf6;
-$white:      #ffffff;
-$off-white:  #f8fafc;
-$border:     #e2e8f0;
-$text:       #1e293b;
-$text-muted: #64748b;
-
 $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Navbar ──────────────────────────────────────────────────────
 .navbar {
   height: 70px;
-  background: rgba($white, 0.92) !important;
+  background: var(--bg-nav) !important;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba($border, 0.8);
+  border-bottom: 1px solid var(--border-color);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 0 !important;
 
-  // Container inside navbar
   .container {
     height: 100%;
     max-width: 1140px;
@@ -30,13 +17,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     padding: 0 1.5rem;
     display: flex;
     align-items: center;
+    gap: 0.75rem;
 
     @media (max-width: 576px) { padding: 0 1rem; }
   }
 
   &.navbar-scrolled {
-    background: rgba($white, 0.98) !important;
-    box-shadow: 0 2px 20px rgba($navy, 0.06);
+    background: var(--bg-nav-scrolled) !important;
+    box-shadow: 0 2px 20px var(--shadow-card);
     height: 64px;
   }
 }
@@ -54,7 +42,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: 1.2rem;
     font-weight: 700;
-    background: linear-gradient(135deg, $navy 0%, $blue 100%);
+    background: var(--brand-gradient);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -65,9 +53,69 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   &:hover .brand-text { opacity: 0.75; }
 }
 
+// ─── Controls (Language + Theme) ─────────────────────────────────
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  margin-left: 0.35rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-color);
+
+  @media (max-width: 991px) {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+.nav-control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 36px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface-alt);
+  color: var(--text-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  i {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease, transform 0.25s ease;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    i { color: var(--accent); }
+  }
+
+  &.lang-btn {
+    padding: 0 0.7rem;
+  }
+
+  &.theme-btn {
+    width: 36px;
+    padding: 0;
+
+    &:hover i {
+      transform: rotate(18deg);
+    }
+  }
+}
+
 // ─── Toggler ─────────────────────────────────────────────────────
 .navbar-toggler {
-  // Caché sur desktop, visible seulement en mobile
   display: none;
 
   @media (max-width: 991px) {
@@ -77,8 +125,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     width: 38px;
     height: 38px;
     border-radius: 9px;
-    background: $off-white;
-    border: 1.5px solid $border !important;
+    background: var(--bg-surface-alt);
+    border: 1.5px solid var(--border-color) !important;
     cursor: pointer;
     transition: all 0.2s ease;
     padding: 0;
@@ -87,8 +135,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     flex-shrink: 0;
 
     &:hover {
-      background: color.adjust($blue, $lightness: 38%);
-      border-color: $blue !important;
+      background: var(--accent-soft);
+      border-color: var(--accent) !important;
     }
 
     &:focus { box-shadow: none; }
@@ -96,7 +144,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     .navbar-toggler-icon {
       width: 16px;
       height: 2px;
-      background: $text;
+      background: var(--text-body);
       border-radius: 2px;
       position: relative;
       display: block;
@@ -107,7 +155,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
         left: 0;
         width: 100%;
         height: 2px;
-        background: $text;
+        background: var(--text-body);
         border-radius: 2px;
         transition: all 0.25s ease;
       }
@@ -117,14 +165,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     }
 
     &[aria-expanded="true"] {
-      background: color.adjust($blue, $lightness: 38%);
-      border-color: $blue !important;
+      background: var(--accent-soft);
+      border-color: var(--accent) !important;
 
       .navbar-toggler-icon {
         background: transparent;
 
-        &::before { transform: rotate(45deg); top: 0; background: $blue; }
-        &::after  { transform: rotate(-45deg); top: 0; background: $blue; }
+        &::before { transform: rotate(45deg); top: 0; background: var(--accent); }
+        &::after  { transform: rotate(-45deg); top: 0; background: var(--accent); }
       }
     }
   }
@@ -135,25 +183,27 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   flex-grow: 0;
   align-items: center;
 
-  // Desktop : toujours visible
   @media (min-width: 992px) {
     display: flex !important;
   }
 
-  // Mobile : menu déroulant
   @media (max-width: 991px) {
     position: fixed;
     top: 70px;
     left: 0;
     right: 0;
-    background: $white;
-    border-bottom: 1px solid $border;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
     padding: 1rem 1.5rem 1.5rem;
-    box-shadow: 0 8px 24px rgba($navy, 0.08);
+    box-shadow: 0 8px 24px var(--shadow-card);
     z-index: 999;
 
     &:not(.show) { display: none; }
   }
+}
+
+.navbar.navbar-scrolled .navbar-collapse {
+  @media (max-width: 991px) { top: 64px; }
 }
 
 // ─── Nav list ────────────────────────────────────────────────────
@@ -178,11 +228,11 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 0.85rem !important;
+  padding: 0.45rem 0.8rem !important;
   border-radius: 8px;
   font-size: 0.845rem;
   font-weight: 500;
-  color: $text-muted !important;
+  color: var(--text-muted) !important;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -191,22 +241,22 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   i {
     font-size: 0.78rem;
     transition: color 0.2s ease;
-    color: $text-muted;
+    color: var(--text-muted);
   }
 
   &:hover {
-    color: $navy !important;
-    background: $off-white;
+    color: var(--text-primary) !important;
+    background: var(--bg-surface-alt);
 
-    i { color: $blue; }
+    i { color: var(--accent); }
   }
 
   &.active {
-    color: $blue !important;
-    background: color.adjust($blue, $lightness: 38%);
+    color: var(--accent) !important;
+    background: var(--accent-soft);
     font-weight: 600;
 
-    i { color: $blue; }
+    i { color: var(--accent); }
   }
 
   @media (max-width: 991px) {
@@ -221,7 +271,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   top: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, $blue, $violet);
+  background: linear-gradient(90deg, var(--accent), var(--accent-violet));
   z-index: 1001;
   transition: width 0.1s linear;
   border-radius: 0 2px 2px 0;

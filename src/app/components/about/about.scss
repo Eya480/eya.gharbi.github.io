@@ -26,8 +26,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Section ─────────────────────────────────────────────────────
 .about-section {
-  background: $off-white;
+  background: var(--bg-page);
   padding: 4rem 0 5rem;
+  transition: background-color 0.25s ease;
 
   @media (max-width: 768px) { padding: 2.5rem 0 3.5rem; }
 }
@@ -38,7 +39,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.75rem;
     letter-spacing: -0.02em;
   }
@@ -46,7 +47,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   .section-divider {
     width: 40px;
     height: 3px;
-    background: linear-gradient(90deg, $blue, $violet);
+    background: linear-gradient(90deg, var(--accent), var(--accent-violet));
     margin: 0 auto;
     border-radius: 2px;
   }
@@ -67,9 +68,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   gap: 0.5rem;
   padding: 0.6rem 1.4rem;
   border-radius: 999px;
-  border: 1.5px solid $border;
-  background: $white;
-  color: $text-muted;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-muted);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -78,16 +79,16 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   i { font-size: 0.8rem; }
 
   &:hover {
-    border-color: $blue;
-    color: $blue;
-    background: rgba($blue, 0.04);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   &.active {
-    background: $blue;
-    border-color: $blue;
-    color: $white;
-    box-shadow: 0 4px 14px rgba($blue, 0.3);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
   }
 
   @media (max-width: 480px) {
@@ -107,10 +108,11 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── BIO ─────────────────────────────────────────────────────────
 .bio-card {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 2.25rem 2.5rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 
   @media (max-width: 576px) { padding: 1.5rem; }
 }
@@ -118,10 +120,10 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .bio-text {
   font-size: 0.96rem;
   line-height: 1.8;
-  color: $text-muted;
+  color: var(--text-muted);
   margin-bottom: 1.5rem;
 
-  strong { color: $slate; font-weight: 600; }
+  strong { color: var(--text-primary); font-weight: 600; }
 }
 
 .bio-highlights {
@@ -135,15 +137,15 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     gap: 0.65rem;
     padding: 0.55rem 0;
     font-size: 0.9rem;
-    color: $text;
-    border-bottom: 1px solid $border;
+    color: var(--text-body);
+    border-bottom: 1px solid var(--border-color);
 
     &:last-child { border-bottom: none; padding-bottom: 0; }
     &:first-child { padding-top: 0; }
 
     i {
       font-size: 0.72rem;
-      color: $success;
+      color: var(--success);
       margin-top: 4px;
       flex-shrink: 0;
     }
@@ -170,17 +172,17 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     border: none;
 
     &.btn-primary {
-      background: $blue;
-      color: $white;
-      box-shadow: 0 2px 10px rgba($blue, 0.3);
-      &:hover { background: color.adjust($blue, $lightness: -8%); transform: translateY(-1px); }
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+      &:hover { background: var(--accent-hover); transform: translateY(-1px); }
     }
 
     &.btn-outline-primary {
       background: transparent;
-      color: $blue;
-      border: 1.5px solid $blue;
-      &:hover { background: $blue; color: $white; transform: translateY(-1px); }
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      &:hover { background: var(--accent); color: #ffffff; transform: translateY(-1px); }
     }
   }
 }
@@ -228,40 +230,40 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   align-items: center;
   justify-content: center;
   z-index: 1;
-  border: 2px solid $white;
+  border: 2px solid var(--bg-surface);
   font-size: 0.72rem;
-  color: $white;
+  color: #ffffff;
 
   @media (max-width: 576px) { left: -2.2rem; width: 26px; height: 26px; font-size: 0.62rem; }
 }
 
 .timeline-item.work .timeline-dot {
-  background: $blue;
-  box-shadow: 0 0 0 3px rgba($blue, 0.2);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .timeline-item.education .timeline-dot {
-  background: $violet;
-  box-shadow: 0 0 0 3px rgba($violet, 0.2);
+  background: var(--accent-violet);
+  box-shadow: 0 0 0 3px var(--accent-violet-soft);
 }
 
 .timeline-content {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 1.2rem 1.5rem;
   transition: all 0.22s ease;
 
   &:hover {
-    box-shadow: 0 4px 18px rgba($navy, 0.07);
+    box-shadow: 0 4px 18px var(--shadow-card);
     transform: translateX(4px);
   }
 
   @media (max-width: 576px) { padding: 1rem 1.1rem; }
 }
 
-.timeline-item.work .timeline-content    { border-left: 3px solid $blue; }
-.timeline-item.education .timeline-content { border-left: 3px solid $violet; }
+.timeline-item.work .timeline-content    { border-left: 3px solid var(--accent); }
+.timeline-item.education .timeline-content { border-left: 3px solid var(--accent-violet); }
 
 .timeline-header {
   display: flex;
@@ -285,22 +287,22 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   margin-bottom: 0.3rem;
 }
 
-.badge-work { background: rgba($blue, 0.1);   color: $blue; }
-.badge-edu  { background: rgba($violet, 0.1); color: $violet; }
+.badge-work { background: var(--accent-soft);        color: var(--accent); }
+.badge-edu  { background: var(--accent-violet-soft); color: var(--accent-violet); }
 
 .timeline-title {
   font-family: $font-heading;
   font-size: 0.94rem;
   font-weight: 700;
-  color: $navy;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .timeline-period {
   display: inline-block;
-  background: $off-white;
-  color: $text-muted;
-  border: 1px solid $border;
+  background: var(--bg-surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -316,13 +318,13 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
   i { font-size: 0.72rem; }
 
-  &.work      { color: $blue; }
-  &.education { color: $violet; }
+  &.work      { color: var(--accent); }
+  &.education { color: var(--accent-violet); }
 }
 
 .timeline-description {
   font-size: 0.855rem;
-  color: $text-muted;
+  color: var(--text-muted);
   line-height: 1.65;
   margin-bottom: 0.75rem;
 }
@@ -336,9 +338,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     padding: 0.2rem 0.55rem;
     font-size: 0.68rem;
     font-weight: 500;
-    background: $off-white;
-    color: $text-muted;
-    border: 1px solid $border;
+    background: var(--bg-surface-alt);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
     border-radius: 5px;
   }
 }
@@ -354,8 +356,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .stat-card {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 2rem 1.25rem;
   text-align: center;
@@ -368,7 +370,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 3px;
-    background: linear-gradient(90deg, $blue, $violet);
+    background: linear-gradient(90deg, var(--accent), var(--accent-violet));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s ease;
@@ -376,7 +378,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 28px rgba($navy, 0.08);
+    box-shadow: 0 8px 28px var(--shadow-card);
     &::before { transform: scaleX(1); }
   }
 

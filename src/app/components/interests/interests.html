@@ -4,15 +4,15 @@
     <header class="section-header text-center mb-5">
       <span class="section-eyebrow">
         <i class="fas fa-heart me-1"></i>
-        Ce qui me passionne
+        {{ i18n.t().interests.eyebrow }}
       </span>
-      <h2 class="section-title">Centres d'Intérêt</h2>
-      <p class="section-subtitle">Au-delà du code — ce qui guide mes choix technologiques</p>
+      <h2 class="section-title">{{ i18n.t().interests.title }}</h2>
+      <p class="section-subtitle">{{ i18n.t().interests.subtitle }}</p>
       <div class="section-divider"></div>
     </header>
 
     <div class="interests-grid">
-      @for (interest of interests; track interest.title) {
+      @for (interest of i18n.t().interests.items; track interest.icon) {
         <article class="interest-card" [style.--accent]="interest.color">
           <div class="interest-icon-wrapper">
             <i [class]="interest.icon + ' interest-icon'"></i>

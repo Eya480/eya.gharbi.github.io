@@ -15,7 +15,7 @@
         <!-- Badge statut -->
         <div class="status-badge">
           <span class="badge-dot"></span>
-          <span class="badge-text">Disponible pour de nouvelles opportunités</span>
+          <span class="badge-text">{{ i18n.t().hero.availability }}</span>
         </div>
 
         <!-- Nom -->
@@ -34,20 +34,20 @@
           <a href="assets/cv_EyaGHARBI.pdf" download class="btn btn-primary">
             <span class="btn-content">
               <i class="fas fa-download"></i>
-              Télécharger CV
+              {{ i18n.t().hero.downloadCv }}
             </span>
           </a>
           <button class="btn btn-outline-light" (click)="scrollTo('contact')">
             <span class="btn-content">
               <i class="fas fa-paper-plane"></i>
-              Me contacter
+              {{ i18n.t().hero.contactMe }}
             </span>
           </button>
         </div>
 
         <!-- Réseaux sociaux -->
         <div class="hero-social">
-          <span class="social-label">Profils :</span>
+          <span class="social-label">{{ i18n.t().hero.profilesLabel }}</span>
           <div class="social-links">
             <a href="https://github.com/Eya480" target="_blank" class="social-link" aria-label="GitHub">
               <i class="fab fa-github"></i>
@@ -68,7 +68,7 @@
         <div class="image-wrapper" [class.loaded]="imageLoaded">
           <img
             src="assets/profile.png"
-            alt="Eya GHARBI — Développeuse Full Stack"
+            [alt]="i18n.t().hero.imageAlt"
             class="hero-image"
             (load)="onImageLoad()"
             loading="eager"
@@ -96,7 +96,7 @@
   <!-- Scroll indicator -->
   <div class="scroll-indicator" (click)="scrollTo('about')">
     <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
-    <span class="scroll-text">Scroll</span>
+    <span class="scroll-text">{{ i18n.t().hero.scroll }}</span>
   </div>
 
 </section>

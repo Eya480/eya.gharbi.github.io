@@ -1,14 +1,6 @@
-$navy:   #0f172a;
-$blue:   #3b82f6;
-$violet: #8b5cf6;
-$white:  #ffffff;
-$text:   #1e293b;
-$muted:  #64748b;
-$border: #e2e8f0;
-$bg:     #f8fafc;
-
 .interests-section {
-  background: $bg;
+  background: var(--bg-page);
+  transition: background-color 0.25s ease;
 }
 
 .section-eyebrow {
@@ -19,19 +11,19 @@ $bg:     #f8fafc;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: $blue;
+  color: var(--accent);
   margin-bottom: 0.75rem;
 }
 
 .section-title {
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
-  color: $navy;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .section-subtitle {
-  color: $muted;
+  color: var(--text-muted);
   font-size: 0.95rem;
   margin-bottom: 0;
 }
@@ -39,7 +31,7 @@ $bg:     #f8fafc;
 .section-divider {
   width: 48px;
   height: 3px;
-  background: linear-gradient(90deg, $blue, $violet);
+  background: linear-gradient(90deg, var(--accent), var(--accent-violet));
   border-radius: 2px;
   margin: 1rem auto 0;
 }
@@ -56,23 +48,23 @@ $bg:     #f8fafc;
 
 // ─── Card ────────────────────────────────────────────────────────
 .interest-card {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 1.75rem 1.5rem;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
   cursor: default;
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 12px 32px var(--shadow-card);
     border-color: var(--accent);
 
     .interest-icon-wrapper {
       background: var(--accent);
-      .interest-icon { color: $white; }
+      .interest-icon { color: #ffffff; }
     }
   }
 }
@@ -81,7 +73,7 @@ $bg:     #f8fafc;
   width: 52px;
   height: 52px;
   border-radius: 13px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,13 +90,13 @@ $bg:     #f8fafc;
 .interest-title {
   font-size: 1rem;
   font-weight: 700;
-  color: $navy;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .interest-description {
   font-size: 0.875rem;
-  color: $muted;
+  color: var(--text-muted);
   line-height: 1.65;
   margin: 0 0 0.85rem;
 }
@@ -114,7 +106,7 @@ $bg:     #f8fafc;
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   border-left: 3px solid var(--accent);
   border-radius: 0 8px 8px 0;
   padding: 0.6rem 0.75rem;
@@ -130,7 +122,7 @@ $bg:     #f8fafc;
 
   span {
     font-size: 0.78rem;
-    color: $text;
+    color: var(--text-body);
     line-height: 1.55;
     font-style: italic;
   }

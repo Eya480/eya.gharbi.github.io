@@ -1,23 +1,23 @@
 <section id="projects" class="projects-section section-padding">
   <div class="container">
     <div class="section-header text-center mb-5">
-      <h2 class="section-title">Mes Projets</h2>
-      <p class="section-subtitle">Découvrez mes réalisations et projets de développement</p>
+      <h2 class="section-title">{{ i18n.t().projects.title }}</h2>
+      <p class="section-subtitle">{{ i18n.t().projects.subtitle }}</p>
       <div class="section-divider"></div>
     </div>
 
-    <!-- Filtres et recherche -->
+    <!-- Filters & search -->
     <div class="projects-controls mb-5">
       <div class="row g-3 align-items-end">
         <div class="col-lg-8">
           <div class="filter-buttons">
-            <button 
-              *ngFor="let category of categories" 
+            <button
+              *ngFor="let category of categories"
               class="filter-btn"
-              [class.active]="selectedCategory === category"
+              [class.active]="selectedCategory() === category"
               (click)="filterProjects(category)">
               <span class="btn-text">
-                {{ category === 'all' ? 'Tous les projets' : category }}
+                {{ getCategoryLabel(category) }}
               </span>
               <span class="btn-count" *ngIf="category !== 'all'">
                 {{ getProjectCountByCategory(category) }}
@@ -28,27 +28,27 @@
         <div class="col-lg-4">
           <div class="search-box">
             <i class="fas fa-search search-icon"></i>
-            <input 
-              type="text" 
-              class="form-control search-input" 
-              placeholder="Rechercher un projet..."
-              [(ngModel)]="searchTerm"
-              (ngModelChange)="onSearchChange()">
+            <input
+              type="text"
+              class="form-control search-input"
+              [placeholder]="i18n.t().projects.searchPlaceholder"
+              [ngModel]="searchTerm()"
+              (ngModelChange)="onSearchChange($event)">
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Projets en vedette -->
-    <div class="featured-projects mb-5" *ngIf="selectedCategory === 'all'">
-      <h3 class="featured-title mb-4">Projets en Vedette</h3>
+    <!-- Featured projects -->
+    <div class="featured-projects mb-5" *ngIf="selectedCategory() === 'all' && !searchTerm().trim()">
+      <h3 class="featured-title mb-4">{{ i18n.t().projects.featuredTitle }}</h3>
       <div class="row g-4">
-        <div class="col-12" *ngFor="let project of getFeaturedProjects()">
+        <div class="col-12" *ngFor="let project of featuredProjects()">
           <div class="featured-project-card">
             <div class="row g-0">
               <div class="col-md-6">
                 <div class="project-image-container">
-                  <img 
+                  <img
                     [src]="project.imageUrl"
                     [alt]="project.title"
                     class="project-image"
@@ -56,7 +56,7 @@
                   <div class="project-overlay">
                     <button class="btn-view-details" (click)="openProjectModal(project)">
                       <i class="fas fa-eye me-2"></i>
-                      Voir les détails
+                      {{ i18n.t().projects.viewDetails }}
                     </button>
                   </div>
                 </div>
@@ -66,58 +66,67 @@
                   <div class="project-header">
                     <span class="project-badge featured-badge">
                       <i class="fas fa-star me-1"></i>
-                      Vedette
+                      {{ i18n.t().projects.featuredBadge }}
                     </span>
-                    <span 
+                    <span
                       class="project-badge status-badge"
                       [class]="getStatusBadgeClass(project.status)">
                       {{ getStatusText(project.status) }}
                     </span>
                   </div>
-                  
+
                   <h4 class="project-title">{{ project.title }}</h4>
                   <p class="project-description">{{ project.description }}</p>
-                  
+
                   <div class="technologies mb-3">
-                    <span 
-                      *ngFor="let tech of project.technologies" 
+                    <span
+                      *ngFor="let tech of project.technologies"
                       class="tech-tag">
                       {{ tech }}
                     </span>
                   </div>
-                  
+
                   <div class="project-meta">
                     <div class="meta-item">
                       <i class="fas fa-calendar me-2"></i>
-                      {{ project.startDate | date:'MMM yyyy' }}
-                      <span *ngIf="project.endDate"> - {{ project.endDate | date:'MMM yyyy' }}</span>
+                      {{ project.startDate | date:'MMM yyyy':undefined:i18n.dateLocale() }}
+                      <span *ngIf="project.endDate"> - {{ project.endDate | date:'MMM yyyy':undefined:i18n.dateLocale() }}</span>
                     </div>
                   </div>
-                  
+
                   <div class="project-actions">
                     <a
                       *ngIf="project.githubUrl && project.githubUrl.trim()"
                       [href]="project.githubUrl"
                       target="_blank"
-                      class="btn btn-outline-dark btn-sm me-2"
+                      class="btn btn-secondary btn-sm me-2"
                       rel="noopener noreferrer">
                       <i class="fab fa-github me-1"></i>
-                      Code
+                      {{ i18n.t().projects.code }}
                     </a>
-                    <a 
-                      *ngIf="project.demoUrl" 
-                      [href]="project.demoUrl" 
-                      target="_blank" 
+                    <a
+                      *ngIf="project.demoUrl"
+                      [href]="project.demoUrl"
+                      target="_blank"
                       class="btn btn-primary btn-sm me-2"
                       rel="noopener noreferrer">
                       <i class="fas fa-external-link-alt me-1"></i>
-                      Démo
+                      {{ i18n.t().projects.demo }}
                     </a>
-                    <button 
+                    <a
+                      *ngIf="project.linkedinUrl && project.linkedinUrl.trim()"
+                      [href]="project.linkedinUrl"
+                      target="_blank"
+                      class="btn btn-secondary btn-sm me-2"
+                      rel="noopener noreferrer">
+                      <i class="fab fa-linkedin me-1"></i>
+                      {{ i18n.t().projects.post }}
+                    </a>
+                    <button
                       class="btn btn-outline-primary btn-sm"
                       (click)="openProjectModal(project)">
                       <i class="fas fa-info-circle me-1"></i>
-                      Détails
+                      {{ i18n.t().projects.details }}
                     </button>
                   </div>
                 </div>
@@ -128,87 +137,97 @@
       </div>
     </div>
 
-    <!-- Grille des projets -->
+    <!-- Projects grid -->
     <div class="projects-grid">
       <div class="row g-4">
-        <div 
-          class="col-xl-4 col-lg-6" 
-          *ngFor="let project of pagedProjects">
-          
+        <div
+          class="col-xl-4 col-lg-6"
+          *ngFor="let project of pagedProjects()">
+
           <div class="project-card" [class.featured]="project.featured">
             <div class="project-card-header">
               <div class="project-badges">
-                <span 
+                <span
                   class="project-badge status-badge"
                   [class]="getStatusBadgeClass(project.status)">
                   {{ getStatusText(project.status) }}
                 </span>
-                <span 
-                  *ngIf="project.featured" 
+                <span
+                  *ngIf="project.featured"
                   class="project-badge featured-badge">
                   <i class="fas fa-star me-1"></i>
-                  Vedette
+                  {{ i18n.t().projects.featuredBadge }}
                 </span>
               </div>
-              
+
               <div class="project-image-container">
-                <img 
+                <img
                   [src]="project.imageUrl"
                   [alt]="project.title"
                   class="project-image"
-                  (error)="onImageError($event)">                <div class="project-overlay">
+                  (error)="onImageError($event)">
+                <div class="project-overlay">
                   <button class="btn-view-details" (click)="openProjectModal(project)">
                     <i class="fas fa-eye me-2"></i>
-                    Voir les détails
+                    {{ i18n.t().projects.viewDetails }}
                   </button>
                 </div>
               </div>
             </div>
-            
+
             <div class="project-card-body">
               <h5 class="project-title">{{ project.title }}</h5>
               <p class="project-description">{{ project.description }}</p>
-              
+
               <div class="technologies">
-                <span 
-                  *ngFor="let tech of project.technologies" 
+                <span
+                  *ngFor="let tech of project.technologies"
                   class="tech-tag">
                   {{ tech }}
                 </span>
               </div>
             </div>
-            
+
             <div class="project-card-footer">
               <div class="project-meta">
                 <div class="meta-item">
                   <i class="fas fa-calendar me-1"></i>
-                  {{ project.startDate | date:'MMM yyyy' }}
+                  {{ project.startDate | date:'MMM yyyy':undefined:i18n.dateLocale() }}
                 </div>
               </div>
-              
+
               <div class="project-actions">
                 <a
                   *ngIf="project.githubUrl && project.githubUrl.trim()"
                   [href]="project.githubUrl"
                   target="_blank"
                   class="btn-icon"
-                  [attr.aria-label]="'Code source de ' + project.title"
+                  [attr.aria-label]="i18n.t().projects.ariaCode + ' ' + project.title"
                   rel="noopener noreferrer">
                   <i class="fab fa-github"></i>
                 </a>
-                <a 
-                  *ngIf="project.demoUrl" 
-                  [href]="project.demoUrl" 
-                  target="_blank" 
+                <a
+                  *ngIf="project.demoUrl"
+                  [href]="project.demoUrl"
+                  target="_blank"
                   class="btn-icon"
-                  [attr.aria-label]="'Démo de ' + project.title"
+                  [attr.aria-label]="i18n.t().projects.ariaDemo + ' ' + project.title"
                   rel="noopener noreferrer">
                   <i class="fas fa-external-link-alt"></i>
                 </a>
-                <button 
+                <a
+                  *ngIf="project.linkedinUrl && project.linkedinUrl.trim()"
+                  [href]="project.linkedinUrl"
+                  target="_blank"
+                  class="btn-icon"
+                  [attr.aria-label]="i18n.t().projects.ariaPost + ' ' + project.title"
+                  rel="noopener noreferrer">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <button
                   class="btn-icon"
                   (click)="openProjectModal(project)"
-                  [attr.aria-label]="'Détails de ' + project.title">
+                  [attr.aria-label]="i18n.t().projects.ariaDetails + ' ' + project.title">
                   <i class="fas fa-info-circle"></i>
                 </button>
               </div>
@@ -217,124 +236,124 @@
         </div>
       </div>
 
-      <!-- Aucun résultat -->
-      <div *ngIf="filteredProjects.length === 0" class="no-results text-center py-5">
+      <!-- No results -->
+      <div *ngIf="filteredProjects().length === 0" class="no-results text-center py-5">
         <i class="fas fa-search no-results-icon mb-3"></i>
-        <h4>Aucun projet trouvé</h4>
-        <p class="text-muted">Essayez de modifier vos critères de recherche ou de filtre</p>
+        <h4>{{ i18n.t().projects.noResultsTitle }}</h4>
+        <p>{{ i18n.t().projects.noResultsSubtitle }}</p>
       </div>
 
       <!-- Pagination -->
-      <div class="pagination-controls" *ngIf="totalPages > 1">
+      <div class="pagination-controls" *ngIf="totalPages() > 1">
         <button
           class="page-btn"
-          (click)="goToPage(currentPage - 1)"
-          [disabled]="currentPage === 1"
-          aria-label="Page précédente">
+          (click)="goToPage(currentPage() - 1)"
+          [disabled]="currentPage() === 1"
+          [attr.aria-label]="i18n.t().projects.prevPage">
           <i class="fas fa-chevron-left"></i>
         </button>
 
         <button
           *ngFor="let page of getPages()"
           class="page-btn"
-          [class.active]="page === currentPage"
+          [class.active]="page === currentPage()"
           (click)="goToPage(page)"
-          [attr.aria-label]="'Page ' + page">
+          [attr.aria-label]="i18n.t().projects.pageWord + ' ' + page">
           {{ page }}
         </button>
 
         <button
           class="page-btn"
-          (click)="goToPage(currentPage + 1)"
-          [disabled]="currentPage === totalPages"
-          aria-label="Page suivante">
+          (click)="goToPage(currentPage() + 1)"
+          [disabled]="currentPage() === totalPages()"
+          [attr.aria-label]="i18n.t().projects.nextPage">
           <i class="fas fa-chevron-right"></i>
         </button>
 
         <span class="page-info">
-          Page {{ currentPage }} / {{ totalPages }}
-          &nbsp;·&nbsp; {{ filteredProjects.length }} projets
+          {{ i18n.t().projects.pageWord }} {{ currentPage() }} / {{ totalPages() }}
+          &nbsp;·&nbsp; {{ filteredProjects().length }} {{ i18n.t().projects.projectsCountWord }}
         </span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Modal de détails du projet -->
-<div 
-  class="modal-backdrop fade show" 
-  *ngIf="selectedProject" 
+<!-- Project details modal -->
+<div
+  class="modal-backdrop fade show"
+  *ngIf="selectedProject()"
   (click)="closeProjectModal()">
 </div>
 
-<div 
-  class="modal fade project-modal" 
-  [class.show]="selectedProject" 
-  [style.display]="selectedProject ? 'block' : 'none'">
-  
+<div
+  class="modal fade project-modal"
+  [class.show]="selectedProject()"
+  [style.display]="selectedProject() ? 'block' : 'none'">
+
   <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content" *ngIf="selectedProject">
+    <div class="modal-content" *ngIf="selectedProject() as project">
       <div class="modal-header">
-        <h3 class="modal-title">{{ selectedProject.title }}</h3>
-        <button 
-          type="button" 
-          class="btn-close" 
+        <h3 class="modal-title">{{ project.title }}</h3>
+        <button
+          type="button"
+          class="btn-close"
           (click)="closeProjectModal()"
-          aria-label="Fermer">
+          [attr.aria-label]="i18n.t().projects.close">
         </button>
       </div>
-      
+
       <div class="modal-body">
         <div class="row g-4">
           <div class="col-md-6">
-            <img 
-              [src]="selectedProject.imageUrl" 
-              [alt]="selectedProject.title"
+            <img
+              [src]="project.imageUrl"
+              [alt]="project.title"
               class="img-fluid rounded"
               (error)="onImageError($event)">
           </div>
-          
+
           <div class="col-md-6">
             <div class="project-details">
               <p class="project-full-description">
-                {{ selectedProject.detailedDescription }}
+                {{ project.detailedDescription }}
               </p>
-              
+
               <div class="details-section">
-                <h5>Technologies utilisées</h5>
+                <h5>{{ i18n.t().projects.techUsedTitle }}</h5>
                 <div class="technologies">
-                  <span 
-                    *ngFor="let tech of selectedProject.technologies" 
+                  <span
+                    *ngFor="let tech of project.technologies"
                     class="tech-tag large">
                     {{ tech }}
                   </span>
                 </div>
               </div>
-              
+
               <div class="details-section">
-                <h5>Informations du projet</h5>
+                <h5>{{ i18n.t().projects.infoTitle }}</h5>
                 <div class="project-meta-list">
                   <div class="meta-item">
                     <i class="fas fa-calendar me-2"></i>
-                    <strong>Début :</strong>
-                    {{ selectedProject.startDate | date:'dd/MM/yyyy' }}
+                    <strong>{{ i18n.t().projects.startDate }}</strong>
+                    {{ project.startDate | date:'dd/MM/yyyy' }}
                   </div>
-                  <div class="meta-item" *ngIf="selectedProject.endDate">
+                  <div class="meta-item" *ngIf="project.endDate">
                     <i class="fas fa-flag-checkered me-2"></i>
-                    <strong>Fin :</strong>
-                    {{ selectedProject.endDate | date:'dd/MM/yyyy' }}
+                    <strong>{{ i18n.t().projects.endDate }}</strong>
+                    {{ project.endDate | date:'dd/MM/yyyy' }}
                   </div>
                   <div class="meta-item">
                     <i class="fas fa-tag me-2"></i>
-                    <strong>Statut :</strong>
-                    <span [class]="getStatusBadgeClass(selectedProject.status)">
-                      {{ getStatusText(selectedProject.status) }}
+                    <strong>{{ i18n.t().projects.statusLabel }}</strong>
+                    <span class="project-badge status-badge" [class]="getStatusBadgeClass(project.status)">
+                      {{ getStatusText(project.status) }}
                     </span>
                   </div>
                   <div class="meta-item">
                     <i class="fas fa-folder me-2"></i>
-                    <strong>Catégorie :</strong>
-                    {{ selectedProject.category }}
+                    <strong>{{ i18n.t().projects.categoryLabel }}</strong>
+                    {{ getCategoryLabel(project.category) }}
                   </div>
                 </div>
               </div>
@@ -342,31 +361,40 @@
           </div>
         </div>
       </div>
-      
+
       <div class="modal-footer">
         <a
-          *ngIf="selectedProject.githubUrl && selectedProject.githubUrl.trim()"
-          [href]="selectedProject.githubUrl"
+          *ngIf="project.githubUrl && project.githubUrl.trim()"
+          [href]="project.githubUrl"
           target="_blank"
-          class="btn btn-dark"
+          class="btn btn-secondary"
           rel="noopener noreferrer">
           <i class="fab fa-github me-2"></i>
-          Voir le code
+          {{ i18n.t().projects.viewCode }}
         </a>
-        <a 
-          *ngIf="selectedProject.demoUrl" 
-          [href]="selectedProject.demoUrl" 
-          target="_blank" 
+        <a
+          *ngIf="project.demoUrl"
+          [href]="project.demoUrl"
+          target="_blank"
           class="btn btn-primary"
           rel="noopener noreferrer">
           <i class="fas fa-external-link-alt me-2"></i>
-          Voir la démo
+          {{ i18n.t().projects.viewDemo }}
         </a>
-        <button 
-          type="button" 
-          class="btn btn-outline-secondary" 
+        <a
+          *ngIf="project.linkedinUrl && project.linkedinUrl.trim()"
+          [href]="project.linkedinUrl"
+          target="_blank"
+          class="btn btn-outline-primary"
+          rel="noopener noreferrer">
+          <i class="fab fa-linkedin me-2"></i>
+          {{ i18n.t().projects.viewPost }}
+        </a>
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
           (click)="closeProjectModal()">
-          Fermer
+          {{ i18n.t().projects.close }}
         </button>
       </div>
     </div>

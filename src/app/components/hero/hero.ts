@@ -1,74 +1,89 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, OnDestroy, OnInit, effect, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-hero',
   templateUrl: './hero.html',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   styleUrls: ['./hero.scss'],
 })
-export class Hero implements OnInit {
-  title = 'Ingénieure Logiciel · Développeuse Full Stack';
-  subtitle = 'Angular · NestJS · Next.js · IA';
+export class Hero implements OnInit, OnDestroy {
+  private readonly router = inject(Router);
+  readonly i18n = inject(TranslationService);
+
   typedText = '';
-  private phrases = [
-    'Angular · NestJS · Next.js',
-    'Ingénieure @ ISAMM · Diplômée ISET Radès',
-    'IA appliquée · Architecture logicielle',
-    'Ouverte aux opportunités full-time',
-  ];
+  private phrases: string[] = [];
   private currentPhraseIndex = 0;
   private currentCharIndex = 0;
   private isDeleting = false;
-  private typingSpeed = 100;
-  private deletingSpeed = 50;
-  private pauseTime = 2000;
+  private readonly typingSpeed = 100;
+  private readonly deletingSpeed = 50;
+  private readonly pauseTime = 2000;
+  private typingTimeout: ReturnType<typeof setTimeout> | null = null;
+  private contentTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  // Animation states
   imageLoaded = false;
   showContent = false;
 
-  constructor(private router: Router) {}
+  constructor() {
+    effect(() => {
+      this.phrases = this.i18n.t().hero.phrases;
+      this.restartTypingAnimation();
+    });
+  }
 
   ngOnInit(): void {
-    this.startTypingAnimation();
-    setTimeout(() => {
+    this.contentTimeout = setTimeout(() => {
       this.showContent = true;
     }, 500);
   }
 
-  private startTypingAnimation(): void {
-    const type = () => {
-      const currentPhrase = this.phrases[this.currentPhraseIndex];
+  ngOnDestroy(): void {
+    if (this.typingTimeout) clearTimeout(this.typingTimeout);
+    if (this.contentTimeout) clearTimeout(this.contentTimeout);
+  }
 
-      if (this.isDeleting) {
-        this.typedText = currentPhrase.substring(0, this.currentCharIndex - 1);
-        this.currentCharIndex--;
-      } else {
-        this.typedText = currentPhrase.substring(0, this.currentCharIndex + 1);
-        this.currentCharIndex++;
-      }
+  private restartTypingAnimation(): void {
+    if (this.typingTimeout) {
+      clearTimeout(this.typingTimeout);
+      this.typingTimeout = null;
+    }
+    this.currentPhraseIndex = 0;
+    this.currentCharIndex = 0;
+    this.isDeleting = false;
+    this.typedText = '';
 
-      let typeSpeed = this.typingSpeed;
+    if (this.phrases.length > 0) {
+      this.typingTimeout = setTimeout(() => this.tickTyping(), 400);
+    }
+  }
 
-      if (this.isDeleting) {
-        typeSpeed = this.deletingSpeed;
-      }
+  private tickTyping(): void {
+    if (!this.phrases.length) return;
+    const currentPhrase = this.phrases[this.currentPhraseIndex];
 
-      if (!this.isDeleting && this.currentCharIndex === currentPhrase.length) {
-        typeSpeed = this.pauseTime;
-        this.isDeleting = true;
-      } else if (this.isDeleting && this.currentCharIndex === 0) {
-        this.isDeleting = false;
-        this.currentPhraseIndex = (this.currentPhraseIndex + 1) % this.phrases.length;
-        typeSpeed = 500;
-      }
+    if (this.isDeleting) {
+      this.typedText = currentPhrase.substring(0, this.currentCharIndex - 1);
+      this.currentCharIndex--;
+    } else {
+      this.typedText = currentPhrase.substring(0, this.currentCharIndex + 1);
+      this.currentCharIndex++;
+    }
 
-      setTimeout(type, typeSpeed);
-    };
+    let delay = this.isDeleting ? this.deletingSpeed : this.typingSpeed;
 
-    setTimeout(type, 1000);
+    if (!this.isDeleting && this.currentCharIndex === currentPhrase.length) {
+      delay = this.pauseTime;
+      this.isDeleting = true;
+    } else if (this.isDeleting && this.currentCharIndex === 0) {
+      this.isDeleting = false;
+      this.currentPhraseIndex = (this.currentPhraseIndex + 1) % this.phrases.length;
+      delay = 500;
+    }
+
+    this.typingTimeout = setTimeout(() => this.tickTyping(), delay);
   }
 
   onImageLoad(): void {
@@ -79,10 +94,5 @@ export class Hero implements OnInit {
     this.router.navigate(['/' + section]).then(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  }
-
-  @HostListener('window:scroll')
-  onWindowScroll(): void {
-    // parallax désactivé
   }
 }

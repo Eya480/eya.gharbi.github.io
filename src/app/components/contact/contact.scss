@@ -24,9 +24,10 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Section ─────────────────────────────────────────────────────
 .contact-section {
-  background: $off-white;
+  background: var(--bg-page);
   padding: 5rem 0;
   position: relative;
+  transition: background-color 0.25s ease;
 
   @media (max-width: 992px) { padding: 4rem 0; }
   @media (max-width: 768px) { padding: 3rem 0; }
@@ -61,14 +62,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
   }
 
   .section-subtitle {
     font-size: 0.95rem;
-    color: $text-muted;
+    color: var(--text-muted);
     max-width: 440px;
     margin: 0 auto;
   }
@@ -76,7 +77,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   .section-divider {
     width: 36px;
     height: 3px;
-    background: linear-gradient(90deg, $blue, $violet);
+    background: linear-gradient(90deg, var(--accent), var(--accent-violet));
     margin: 1.25rem auto 0;
     border-radius: 2px;
   }
@@ -84,14 +85,15 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Sidebar ─────────────────────────────────────────────────────
 .contact-info-sidebar {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 18px;
   padding: 2rem;
   height: fit-content;
   position: sticky;
   top: 5.5rem;
   animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 
   @media (max-width: 992px) {
     position: static;
@@ -103,20 +105,20 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   .sidebar-header {
     margin-bottom: 1.75rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid $off-white;
+    border-bottom: 1px solid var(--border-color);
 
     h3 {
       font-family: $font-heading;
       font-size: 1.05rem;
       font-weight: 700;
-      color: $navy;
+      color: var(--text-primary);
       margin-bottom: 0.5rem;
       letter-spacing: -0.01em;
     }
 
     p {
       font-size: 0.85rem;
-      color: $text-muted;
+      color: var(--text-muted);
       line-height: 1.6;
       margin: 0;
     }
@@ -140,13 +142,13 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     &:last-child { margin-bottom: 0; }
 
     &:hover, &.clickable:hover {
-      background: $off-white;
-      border-color: $border;
+      background: var(--bg-surface-alt);
+      border-color: var(--border-color);
 
       .method-icon {
-        background: $blue;
-        border-color: $blue;
-        i { color: $white; }
+        background: var(--accent);
+        border-color: var(--accent);
+        i { color: #ffffff; }
       }
     }
 
@@ -156,8 +158,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: $off-white;
-      border: 1px solid $border;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -166,7 +168,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
       i {
         font-size: 0.95rem;
-        color: $text-muted;
+        color: var(--text-muted);
         transition: color 0.2s ease;
       }
     }
@@ -178,7 +180,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
       h4 {
         font-size: 0.75rem;
         font-weight: 700;
-        color: $navy;
+        color: var(--text-primary);
         margin-bottom: 0.15rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -188,7 +190,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
         display: block;
         font-size: 0.85rem;
         font-weight: 500;
-        color: $blue;
+        color: var(--accent);
         text-decoration: none;
         margin-bottom: 0.15rem;
         white-space: nowrap;
@@ -196,14 +198,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
         text-overflow: ellipsis;
         transition: color 0.2s ease;
 
-        &:hover { color: $violet; }
+        &:hover { color: var(--accent-violet); }
       }
 
-      span.method-value { color: $text; }
+      span.method-value { color: var(--text-body); }
 
       .method-description {
         font-size: 0.75rem;
-        color: $text-muted;
+        color: var(--text-muted);
         margin: 0;
         line-height: 1.4;
       }
@@ -215,13 +217,13 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .social-section {
   margin-bottom: 1.75rem;
   padding-bottom: 1.75rem;
-  border-bottom: 1px solid $off-white;
+  border-bottom: 1px solid var(--border-color);
 
   h4 {
     font-family: $font-heading;
     font-size: 0.75rem;
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -288,31 +290,32 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Form container ──────────────────────────────────────────────
 .contact-form-container {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 18px;
   padding: 2.25rem;
   animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 
   @media (max-width: 576px) { padding: 1.5rem; }
 
   .form-header {
     margin-bottom: 1.75rem;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid $off-white;
+    border-bottom: 1px solid var(--border-color);
 
     h3 {
       font-family: $font-heading;
       font-size: 1.05rem;
       font-weight: 700;
-      color: $navy;
+      color: var(--text-primary);
       margin-bottom: 0.4rem;
       letter-spacing: -0.01em;
     }
 
     p {
       font-size: 0.85rem;
-      color: $text-muted;
+      color: var(--text-muted);
       margin: 0;
       line-height: 1.6;
     }
@@ -331,25 +334,26 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   border: 1px solid;
 
   &.alert-success {
-    background: color.adjust($success, $lightness: 40%);
-    color: color.adjust($success, $lightness: -20%);
-    border-color: color.adjust($success, $lightness: 20%);
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: var(--success-border);
   }
 
   &.alert-danger {
-    background: color.adjust($danger, $lightness: 40%);
-    color: color.adjust($danger, $lightness: -15%);
-    border-color: color.adjust($danger, $lightness: 22%);
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
   }
 
   .btn-close {
     margin-left: auto;
-    background: transparent;
+    background-color: transparent;
     border: none;
     cursor: pointer;
-    opacity: 0.6;
+    opacity: 0.65;
     font-size: 0.95rem;
     padding: 0;
+    filter: var(--btn-close-filter);
     transition: opacity 0.2s;
 
     &:hover { opacity: 1; }
@@ -365,36 +369,37 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
       display: block;
       font-size: 0.82rem;
       font-weight: 600;
-      color: $navy;
+      color: var(--text-primary);
       margin-bottom: 0.4rem;
       letter-spacing: 0.01em;
 
-      .text-danger { color: $danger; margin-left: 2px; }
+      .text-danger { color: var(--danger); margin-left: 2px; }
     }
 
     .form-control {
       width: 100%;
       padding: 0.65rem 0.9rem;
-      border: 1.5px solid $border;
+      border: 1.5px solid var(--border-color);
       border-radius: 9px;
       font-size: 0.875rem;
-      color: $text;
-      background: $white;
+      color: var(--text-body);
+      background: var(--bg-surface-alt);
       transition: all 0.2s ease;
       outline: none;
       font-family: inherit;
 
-      &::placeholder { color: $text-muted; }
+      &::placeholder { color: var(--text-muted); }
 
       &:focus {
-        border-color: $blue;
-        box-shadow: 0 0 0 3px rgba($blue, 0.1);
+        border-color: var(--accent);
+        background: var(--bg-surface);
+        box-shadow: 0 0 0 3px var(--accent-soft);
       }
 
       &.is-invalid {
-        border-color: $danger;
+        border-color: var(--danger);
 
-        &:focus { box-shadow: 0 0 0 3px rgba($danger, 0.1); }
+        &:focus { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14); }
       }
     }
 
@@ -406,14 +411,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
     .form-text {
       font-size: 0.72rem;
-      color: $text-muted;
+      color: var(--text-muted);
       margin-top: 0.35rem;
     }
 
     .invalid-feedback {
       display: block;
       font-size: 0.75rem;
-      color: $danger;
+      color: var(--danger);
       margin-top: 0.3rem;
     }
   }
@@ -470,7 +475,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .form-footer {
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid $off-white;
+  border-top: 1px solid var(--border-color);
   text-align: center;
 
   .response-info {
@@ -478,9 +483,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     align-items: center;
     gap: 0.4rem;
     font-size: 0.78rem;
-    color: $text-muted;
+    color: var(--text-muted);
 
-    i { color: $blue; }
+    i { color: var(--accent); }
   }
 }
 

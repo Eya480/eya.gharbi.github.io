@@ -1,6 +1,8 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, NavigationEnd } from '@angular/router';
+import { TranslationService } from '../../services/translation.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navigation',
@@ -9,21 +11,25 @@ import { Router, NavigationEnd } from '@angular/router';
   styleUrl: './navigation.scss',
 })
 export class Navigation implements OnInit {
+  private readonly router = inject(Router);
+  readonly i18n = inject(TranslationService);
+  readonly theme = inject(ThemeService);
+
   isMenuOpen = false;
   isScrolled = false;
   currentSection = 'home';
 
-  navItems = [
-    { id: 'home',         label: 'Accueil',       icon: 'fas fa-home',        path: '/home' },
-    { id: 'about',        label: 'À propos',      icon: 'fas fa-user',        path: '/about' },
-    { id: 'skills',       label: 'Compétences',   icon: 'fas fa-code',        path: '/skills' },
-    { id: 'projects',     label: 'Projets',        icon: 'fas fa-briefcase',   path: '/projects' },
-    { id: 'interests',    label: 'Intérêts',       icon: 'fas fa-heart',       path: '/interests' },
-    // { id: 'testimonials', label: 'Témoignages', icon: 'fas fa-quote-left',  path: '/testimonials' },
-    { id: 'contact',      label: 'Contact',        icon: 'fas fa-envelope',    path: '/contact' }
-  ];
-
-  constructor(private router: Router) {}
+  readonly navItems = computed(() => {
+    const n = this.i18n.t().nav;
+    return [
+      { id: 'home',      label: n.home,      icon: 'fas fa-home',      path: '/home' },
+      { id: 'about',     label: n.about,     icon: 'fas fa-user',      path: '/about' },
+      { id: 'skills',    label: n.skills,    icon: 'fas fa-code',      path: '/skills' },
+      { id: 'projects',  label: n.projects,  icon: 'fas fa-briefcase', path: '/projects' },
+      { id: 'interests', label: n.interests, icon: 'fas fa-heart',     path: '/interests' },
+      { id: 'contact',   label: n.contact,   icon: 'fas fa-envelope',  path: '/contact' }
+    ];
+  });
 
   ngOnInit(): void {
     this.router.events.subscribe(event => {
@@ -39,8 +45,7 @@ export class Navigation implements OnInit {
   @HostListener('window:scroll')
   onWindowScroll(): void {
     this.isScrolled = window.scrollY > 50;
-    
-    // Mettre à jour la section active seulement sur la page d'accueil
+
     if (this.router.url === '/' || this.router.url === '/home') {
       this.updateActiveSection();
     }
@@ -54,16 +59,22 @@ export class Navigation implements OnInit {
     this.isMenuOpen = false;
   }
 
-  navigateTo(item: any): void {
+  toggleLanguage(): void {
+    this.i18n.toggleLang();
+  }
+
+  toggleTheme(): void {
+    this.theme.toggleTheme();
+  }
+
+  navigateTo(item: { id: string; path: string }): void {
     if (item.path === '/home') {
-      // Si c'est la page d'accueil, scroller vers la section
       this.router.navigate(['/home']).then(() => {
         setTimeout(() => {
           this.scrollToSection(item.id);
         }, 100);
       });
     } else {
-      // Pour les autres pages, naviguer normalement
       this.router.navigate([item.path]);
     }
     this.closeMenu();
@@ -72,9 +83,9 @@ export class Navigation implements OnInit {
   private scrollToSection(sectionId: string): void {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'start' 
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
       });
     }
   }
@@ -99,20 +110,19 @@ export class Navigation implements OnInit {
 
   private updateActiveSectionFromUrl(): void {
     const url = this.router.url;
-    if (url === '/' || url.includes('home'))               this.currentSection = 'home';
-    else if (url.includes('about'))                        this.currentSection = 'about';
-    else if (url.includes('skills'))                       this.currentSection = 'skills';
-    else if (url.includes('projects'))                     this.currentSection = 'projects';
-    else if (url.includes('interests'))                    this.currentSection = 'interests';
-    else if (url.includes('testimonials'))                 this.currentSection = 'testimonials';
-    else if (url.includes('contact'))                      this.currentSection = 'contact';
+    if (url === '/' || url.includes('home'))        this.currentSection = 'home';
+    else if (url.includes('about'))                 this.currentSection = 'about';
+    else if (url.includes('skills'))                this.currentSection = 'skills';
+    else if (url.includes('projects'))              this.currentSection = 'projects';
+    else if (url.includes('interests'))             this.currentSection = 'interests';
+    else if (url.includes('testimonials'))          this.currentSection = 'testimonials';
+    else if (url.includes('contact'))               this.currentSection = 'contact';
   }
 
   isActive(section: string): boolean {
     return this.currentSection === section;
   }
 
-  // Méthode pour le logo - retour à l'accueil avec scroll en haut
   goToHome(): void {
     this.router.navigate(['/home']).then(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -121,12 +131,11 @@ export class Navigation implements OnInit {
   }
 
   getScrollProgress(): number {
-  if (typeof window === 'undefined') return 0;
-  
-  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const scrolled = (winScroll / height) * 100;
-  
-  return scrolled;
-}
+    if (typeof window === 'undefined') return 0;
+
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (height <= 0) return 0;
+    return (winScroll / height) * 100;
+  }
 }

@@ -12,37 +12,37 @@ export const routes: Routes = [
   {
     path: 'home',
     component: Hero,
-    data: { title: 'Accueil - Développeuse Full Stack', description: 'Portfolio professionnel d\'Eya GHARBI, développeuse full stack' }
+    data: { routeKey: 'home' }
   },
   {
     path: 'about',
     component: About,
-    data: { title: 'À propos - Mon Parcours', description: 'Découvrez mon parcours, mes expériences et ma passion pour le développement' }
+    data: { routeKey: 'about' }
   },
   {
     path: 'skills',
     component: Skills,
-    data: { title: 'Compétences Techniques', description: 'Mes compétences en développement full stack, bases de données et outils modernes' }
+    data: { routeKey: 'skills' }
   },
   {
     path: 'projects',
     component: Projects,
-    data: { title: 'Projets Réalisés', description: 'Découvrez mes projets de développement full stack et mes réalisations techniques' }
+    data: { routeKey: 'projects' }
   },
   {
     path: 'interests',
     component: Interests,
-    data: { title: 'Centres d\'Intérêt', description: 'Ce qui me passionne au-delà du code' }
+    data: { routeKey: 'interests' }
   },
   // {
   //   path: 'testimonials',
   //   component: Testimonials,
-  //   data: { title: 'Témoignages', description: 'Retours de collègues, binômes et encadrants' }
+  //   data: { routeKey: 'testimonials' }
   // },
   {
     path: 'contact',
     component: Contact,
-    data: { title: 'Contact - Travaillons Ensemble', description: 'Contactez-moi pour discuter de vos projets de développement' }
+    data: { routeKey: 'contact' }
   },
   { path: '**', redirectTo: 'home' }
 ];

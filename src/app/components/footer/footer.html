@@ -8,8 +8,7 @@
         <div class="footer-brand">
           <h3 class="brand-text">Eya GHARBI</h3>
           <p class="footer-description">
-            Développeuse Full Stack · Étudiante ingénieur à l'ISAMM.
-            Passionnée par le développement logiciel et l'intelligence artificielle.
+            {{ i18n.t().footer.description }}
           </p>
           <div class="social-links">
             <a
@@ -26,9 +25,9 @@
 
         <!-- Navigation -->
         <div class="footer-nav">
-          <h4 class="footer-col-title">Navigation</h4>
+          <h4 class="footer-col-title">{{ i18n.t().footer.navigationTitle }}</h4>
           <ul class="footer-links">
-            <li *ngFor="let link of quickLinks">
+            <li *ngFor="let link of quickLinks()">
               <a (click)="navigateTo(link.path)" class="footer-link">
                 <i [class]="link.icon + ' me-2'"></i>
                 {{ link.label }}
@@ -39,7 +38,7 @@
 
         <!-- Contact -->
         <div class="footer-contact">
-          <h4 class="footer-col-title">Contact</h4>
+          <h4 class="footer-col-title">{{ i18n.t().footer.contactTitle }}</h4>
           <div class="contact-items">
             <div class="contact-item">
               <i class="fas fa-envelope"></i>
@@ -51,11 +50,11 @@
             </div>
             <div class="contact-item">
               <i class="fas fa-map-marker-alt"></i>
-              <span>{{ contactInfo.location }}</span>
+              <span>{{ i18n.t().footer.location }}</span>
             </div>
             <div class="contact-item">
               <i class="fas fa-circle availability-dot"></i>
-              <span>Disponible — temps plein</span>
+              <span>{{ i18n.t().footer.availability }}</span>
             </div>
           </div>
         </div>
@@ -69,9 +68,9 @@
     <div class="container">
       <div class="footer-bottom-content">
         <p class="copyright">
-          &copy; {{ currentYear }} Eya GHARBI. Tous droits réservés.
+          &copy; {{ currentYear }} Eya GHARBI. {{ i18n.t().footer.rights }}
         </p>
-        <button class="scroll-to-top" (click)="scrollToTop()" aria-label="Retour en haut">
+        <button class="scroll-to-top" (click)="scrollToTop()" [attr.aria-label]="i18n.t().footer.scrollToTop">
           <i class="fas fa-chevron-up"></i>
         </button>
       </div>

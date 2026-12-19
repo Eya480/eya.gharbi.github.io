@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Skill } from '../../models/skill';
 import { Portfolio } from '../../services/portfolio';
+import { TranslationService } from '../../services/translation.service';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 
@@ -11,32 +12,11 @@ import { CommonModule } from '@angular/common';
   styleUrl: './skills.scss',
 })
 export class Skills implements OnInit {
-  skills$!: Observable<Skill[]>;
-  categories = ['frontend', 'backend', 'database', 'mobile', 'tools', 'ai'];
-  softSkills = [
-    {
-      name: 'Gestion de Projet',
-      icon: 'fas fa-tasks',
-      description: 'Planification et suivi de projets'
-    },
-    {
-      name: 'Formation',
-      icon: 'fas fa-chalkboard-teacher',
-      description: 'Animation et encadrement'
-    },
-    {
-      name: 'Communication',
-      icon: 'fas fa-comments',
-      description: 'Échange efficace en équipe'
-    },
-    {
-      name: 'Résolution de problèmes',
-      icon: 'fas fa-puzzle-piece',
-      description: 'Analyse et solutions innovantes'
-    }
-  ];
+  private readonly portfolioService = inject(Portfolio);
+  readonly i18n = inject(TranslationService);
 
-  constructor(private portfolioService: Portfolio) {}
+  skills$!: Observable<Skill[]>;
+  categories = ['frontend', 'backend', 'database', 'mobile', 'tools', 'ai', 'gamedev'];
 
   ngOnInit(): void {
     this.skills$ = this.portfolioService.getSkills();
@@ -48,15 +28,7 @@ export class Skills implements OnInit {
   }
 
   getCategoryTitle(category: string): string {
-    const titles: { [key: string]: string } = {
-      frontend: 'Frontend',
-      backend: 'Backend',
-      database: 'Bases de données',
-      mobile: 'Mobile',
-      tools: 'Outils & Méthodologies',
-      ai: 'Intelligence Artificielle'
-    };
-    return titles[category] || category;
+    return this.i18n.t().skills.categories[category] || category;
   }
 
   getCategoryIcon(category: string): string {
@@ -66,7 +38,8 @@ export class Skills implements OnInit {
       database: 'fas fa-database',
       mobile: 'fas fa-mobile-alt',
       tools: 'fas fa-tools',
-      ai: 'fas fa-brain'
+      ai: 'fas fa-brain',
+      gamedev: 'fas fa-gamepad'
     };
     return icons[category] || 'fas fa-star';
   }
@@ -78,7 +51,8 @@ export class Skills implements OnInit {
       database: 'progress-bar-database',
       mobile: 'progress-bar-mobile',
       tools: 'progress-bar-tools',
-      ai: 'progress-bar-ai'
+      ai: 'progress-bar-ai',
+      gamedev: 'progress-bar-gamedev'
     };
     return classes[category] || 'progress-bar-primary';
   }

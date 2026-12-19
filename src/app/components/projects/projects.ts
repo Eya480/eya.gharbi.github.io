@@ -1,9 +1,9 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable, Subject, takeUntil } from 'rxjs';
 import { Project } from '../../models/project';
 import { Portfolio } from '../../services/portfolio';
+import { TranslationService } from '../../services/translation.service';
 
 @Component({
   selector: 'app-projects',
@@ -11,107 +11,85 @@ import { Portfolio } from '../../services/portfolio';
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
-export class Projects implements OnInit, OnDestroy {
-  projects$!: Observable<Project[]>;
-  filteredProjects: Project[] = [];
-  pagedProjects: Project[] = [];
-  categories: string[] = [];
-  selectedCategory: string = 'all';
-  searchTerm: string = '';
-  selectedProject: Project | null = null;
+export class Projects {
+  private readonly portfolioService = inject(Portfolio);
+  readonly i18n = inject(TranslationService);
 
-  // Pagination
-  currentPage = 1;
-  pageSize = 6;
-  totalPages = 1;
+  readonly categories = ['all', 'web', 'mobile', 'desktop', 'game'];
+  readonly selectedCategory = signal<string>('all');
+  readonly searchTerm = signal<string>('');
+  readonly selectedProjectId = signal<number | null>(null);
 
-  private destroy$ = new Subject<void>();
+  readonly currentPage = signal<number>(1);
+  readonly pageSize = 6;
 
-  constructor(private portfolioService: Portfolio) {}
+  readonly allProjects = this.portfolioService.projects;
 
-  ngOnInit(): void {
-    this.loadProjects();
-    this.loadCategories();
+  readonly featuredProjects = computed(() =>
+    this.allProjects().filter(project => project.featured)
+  );
+
+  readonly filteredProjects = computed(() => {
+    const category = this.selectedCategory();
+    const term = this.searchTerm().trim().toLowerCase();
+    let list = this.allProjects();
+
+    if (category !== 'all') {
+      list = list.filter(project => project.category === category);
+    }
+
+    if (term) {
+      list = list.filter(project =>
+        project.title.toLowerCase().includes(term) ||
+        project.description.toLowerCase().includes(term) ||
+        project.technologies.some(tech => tech.toLowerCase().includes(term))
+      );
+    }
+
+    return list;
+  });
+
+  readonly totalPages = computed(() =>
+    Math.max(1, Math.ceil(this.filteredProjects().length / this.pageSize))
+  );
+
+  readonly pagedProjects = computed(() => {
+    const start = (this.currentPage() - 1) * this.pageSize;
+    return this.filteredProjects().slice(start, start + this.pageSize);
+  });
+
+  readonly selectedProject = computed<Project | null>(() => {
+    const id = this.selectedProjectId();
+    if (id === null) return null;
+    return this.allProjects().find(p => p.id === id) ?? null;
+  });
+
+  filterProjects(category: string = this.selectedCategory()): void {
+    this.selectedCategory.set(category);
+    this.currentPage.set(1);
   }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  private loadProjects(): void {
-    this.projects$ = this.portfolioService.getProjects();
-    this.projects$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(projects => {
-        this.filteredProjects = projects;
-        this.applyPagination();
-      });
-  }
-
-  private loadCategories(): void {
-    this.portfolioService.getProjectCategories()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(categories => {
-        this.categories = categories;
-      });
-  }
-
-  filterProjects(category: string = this.selectedCategory): void {
-    this.selectedCategory = category;
-    this.currentPage = 1;
-
-    this.projects$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(projects => {
-        let filtered = projects;
-
-        if (category !== 'all') {
-          filtered = filtered.filter(project => project.category === category);
-        }
-
-        if (this.searchTerm.trim()) {
-          const term = this.searchTerm.toLowerCase();
-          filtered = filtered.filter(project =>
-            project.title.toLowerCase().includes(term) ||
-            project.description.toLowerCase().includes(term) ||
-            project.technologies.some(tech => tech.toLowerCase().includes(term))
-          );
-        }
-
-        this.filteredProjects = filtered;
-        this.applyPagination();
-      });
-  }
-
-  private applyPagination(): void {
-    this.totalPages = Math.ceil(this.filteredProjects.length / this.pageSize);
-    const start = (this.currentPage - 1) * this.pageSize;
-    this.pagedProjects = this.filteredProjects.slice(start, start + this.pageSize);
+  onSearchChange(value: string): void {
+    this.searchTerm.set(value);
+    this.currentPage.set(1);
   }
 
   goToPage(page: number): void {
-    if (page < 1 || page > this.totalPages) return;
-    this.currentPage = page;
-    this.applyPagination();
+    if (page < 1 || page > this.totalPages()) return;
+    this.currentPage.set(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   getPages(): number[] {
-    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
-  }
-
-  onSearchChange(): void {
-    this.currentPage = 1;
-    this.filterProjects();
+    return Array.from({ length: this.totalPages() }, (_, i) => i + 1);
   }
 
   openProjectModal(project: Project): void {
-    this.selectedProject = project;
+    this.selectedProjectId.set(project.id);
   }
 
   closeProjectModal(): void {
-    this.selectedProject = null;
+    this.selectedProjectId.set(null);
   }
 
   getStatusBadgeClass(status: string): string {
@@ -124,43 +102,17 @@ export class Projects implements OnInit, OnDestroy {
   }
 
   getStatusText(status: string): string {
-    const texts: { [key: string]: string } = {
-      'completed': 'Terminé',
-      'in-progress': 'En cours',
-      'planned': 'Planifié'
-    };
-    return texts[status] || status;
+    return this.i18n.t().projects.statuses[status] || status;
   }
 
-  getFeaturedProjects(): Project[] {
-    let featured: Project[] = [];
-    this.projects$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(projects => {
-        featured = projects.filter(project => project.featured);
-      });
-    return featured;
+  getCategoryLabel(category: string): string {
+    return this.i18n.t().projects.categories[category] || category;
   }
 
   getProjectCountByCategory(category: string): number {
-    let count = 0;
-    this.projects$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(projects => {
-        if (category === 'all') {
-          count = projects.length;
-        } else {
-          count = projects.filter(project => project.category === category).length;
-        }
-      });
-    return count;
-  }
-
-  scrollTo(section: string): void {
-    const element = document.getElementById(section);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const list = this.allProjects();
+    if (category === 'all') return list.length;
+    return list.filter(project => project.category === category).length;
   }
 
   onImageError(event: Event): void {

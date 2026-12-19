@@ -24,8 +24,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Section ─────────────────────────────────────────────────────
 .projects-section {
-  background: $white;
+  background: var(--bg-page);
   padding: 5rem 0;
+  transition: background-color 0.25s ease;
 
   @media (max-width: 992px) { padding: 4rem 0; }
   @media (max-width: 768px) { padding: 3rem 0; }
@@ -62,14 +63,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
   }
 
   .section-subtitle {
     font-size: 0.95rem;
-    color: $text-muted;
+    color: var(--text-muted);
     max-width: 460px;
     margin: 0 auto;
   }
@@ -77,7 +78,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   .section-divider {
     width: 36px;
     height: 3px;
-    background: linear-gradient(90deg, $blue, $violet);
+    background: linear-gradient(90deg, var(--accent), var(--accent-violet));
     margin: 1.25rem auto 0;
     border-radius: 2px;
   }
@@ -100,35 +101,35 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     align-items: center;
     gap: 0.4rem;
     padding: 0.45rem 1rem;
-    background: $off-white;
-    border: 1.5px solid $border;
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-color);
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 500;
-    color: $text-muted;
+    color: var(--text-muted);
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-      border-color: $blue;
-      color: $blue;
-      background: color.adjust($blue, $lightness: 40%);
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     &.active {
-      background: $blue;
-      border-color: $blue;
-      color: $white;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
 
       .btn-count {
-        background: rgba($white, 0.25);
-        color: $white;
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
       }
     }
 
     .btn-count {
-      background: $border;
-      color: $text-muted;
+      background: var(--bg-surface-alt);
+      color: var(--text-muted);
       padding: 0.1rem 0.45rem;
       border-radius: 99px;
       font-size: 0.68rem;
@@ -147,7 +148,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     left: 0.9rem;
     top: 50%;
     transform: translateY(-50%);
-    color: $text-muted;
+    color: var(--text-muted);
     font-size: 0.85rem;
     pointer-events: none;
   }
@@ -155,19 +156,19 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   .search-input {
     width: 100%;
     padding: 0.55rem 1rem 0.55rem 2.4rem;
-    border: 1.5px solid $border;
+    border: 1.5px solid var(--border-color);
     border-radius: 8px;
     font-size: 0.875rem;
-    color: $text;
-    background: $white;
+    color: var(--text-body);
+    background: var(--bg-surface);
     transition: all 0.2s ease;
     outline: none;
 
-    &::placeholder { color: $text-muted; }
+    &::placeholder { color: var(--text-muted); }
 
     &:focus {
-      border-color: $blue;
-      box-shadow: 0 0 0 3px rgba($blue, 0.1);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
   }
 }
@@ -181,7 +182,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   font-family: $font-heading;
   font-size: 1.05rem;
   font-weight: 700;
-  color: $navy;
+  color: var(--text-primary);
   margin-bottom: 1.25rem;
   display: flex;
   align-items: center;
@@ -191,22 +192,22 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     content: '';
     flex: 1;
     height: 1px;
-    background: $border;
+    background: var(--border-color);
   }
 }
 
 // ─── Featured project card ───────────────────────────────────────
 .featured-project-card {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 18px;
   overflow: hidden;
   transition: all 0.3s ease;
   margin-bottom: 1.25rem;
 
   &:hover {
-    box-shadow: 0 12px 40px rgba($navy, 0.1);
-    border-color: color.adjust($blue, $lightness: 22%);
+    box-shadow: 0 12px 40px var(--shadow-card);
+    border-color: var(--accent-border);
     transform: translateY(-3px);
 
     .project-overlay { opacity: 1; }
@@ -282,14 +283,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: 1.15rem;
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.6rem;
     letter-spacing: -0.01em;
   }
 
   .project-description {
     font-size: 0.87rem;
-    color: $text-muted;
+    color: var(--text-muted);
     line-height: 1.6;
     margin-bottom: 1rem;
   }
@@ -306,7 +307,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
     .meta-item {
       font-size: 0.78rem;
-      color: $text-muted;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 0.4rem;
@@ -322,8 +323,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Project card (grid) ─────────────────────────────────────────
 .project-card {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   overflow: hidden;
   display: flex;
@@ -332,8 +333,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   transition: all 0.25s ease;
 
   &:hover {
-    box-shadow: 0 8px 32px rgba($navy, 0.09);
-    border-color: color.adjust($blue, $lightness: 22%);
+    box-shadow: 0 8px 32px var(--shadow-card);
+    border-color: var(--accent-border);
     transform: translateY(-4px);
 
     .project-image  { transform: scale(1.05); }
@@ -341,7 +342,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   }
 
   &.featured {
-    border-color: color.adjust($warning, $lightness: 25%);
+    border-color: var(--warning-border);
     border-width: 1.5px;
   }
 }
@@ -409,14 +410,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: 0.95rem;
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
     letter-spacing: -0.01em;
   }
 
   .project-description {
     font-size: 0.82rem;
-    color: $text-muted;
+    color: var(--text-muted);
     line-height: 1.6;
     margin-bottom: 0.75rem;
     flex: 1;
@@ -431,14 +432,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 .project-card-footer {
   padding: 0.9rem 1.25rem;
-  border-top: 1px solid $off-white;
+  border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-between;
 
   .meta-item {
     font-size: 0.75rem;
-    color: $text-muted;
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     gap: 0.3rem;
@@ -456,18 +457,18 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     width: 32px;
     height: 32px;
     border-radius: 7px;
-    background: $off-white;
-    border: 1px solid $border;
-    color: $text-muted;
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
     font-size: 0.8rem;
     text-decoration: none;
     cursor: pointer;
     transition: all 0.2s ease;
 
     &:hover {
-      background: $blue;
-      border-color: $blue;
-      color: $white;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
       transform: translateY(-1px);
     }
   }
@@ -484,14 +485,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   font-weight: 600;
 
   &.featured-badge {
-    background: color.adjust($warning, $lightness: 38%);
-    color: color.adjust($warning, $lightness: -15%);
+    background: var(--warning-bg);
+    color: var(--warning-text);
   }
 
   &.status-badge {
-    &.status-completed  { background: color.adjust($success, $lightness: 40%); color: color.adjust($success, $lightness: -15%); }
-    &.status-in-progress { background: color.adjust($blue, $lightness: 38%); color: color.adjust($blue, $lightness: -8%); }
-    &.status-planned    { background: $off-white; color: $text-muted; border: 1px solid $border; }
+    &.status-completed   { background: var(--success-bg); color: var(--success-text); }
+    &.status-in-progress { background: var(--accent-soft); color: var(--accent); }
+    &.status-planned     { background: var(--bg-surface-alt); color: var(--text-muted); border: 1px solid var(--border-color); }
   }
 }
 
@@ -502,7 +503,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
   .no-results-icon {
     font-size: 3rem;
-    color: $border;
+    color: var(--border-color);
     margin-bottom: 1rem;
     display: block;
   }
@@ -510,11 +511,11 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   h4 {
     font-family: $font-heading;
     font-size: 1rem;
-    color: $text-muted;
+    color: var(--text-muted);
     margin-bottom: 0.5rem;
   }
 
-  p { font-size: 0.875rem; color: $text-muted; }
+  p { font-size: 0.875rem; color: var(--text-muted); }
 }
 
 // ─── Responsive row ──────────────────────────────────────────────
@@ -542,7 +543,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba($navy, 0.55);
+  background: var(--modal-backdrop);
   backdrop-filter: blur(4px);
   z-index: 1040;
 }
@@ -564,12 +565,12 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   }
 
   .modal-content {
-    background: $white;
+    background: var(--bg-surface);
     border-radius: 18px;
     max-height: 88vh;
     overflow-y: auto;
-    box-shadow: 0 24px 60px rgba($navy, 0.2);
-    border: 1px solid $border;
+    box-shadow: 0 24px 60px var(--shadow-modal);
+    border: 1px solid var(--border-color);
   }
 
   .modal-header {
@@ -577,13 +578,13 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     align-items: center;
     justify-content: space-between;
     padding: 1.5rem 1.75rem;
-    border-bottom: 1px solid $off-white;
+    border-bottom: 1px solid var(--border-color);
 
     .modal-title {
       font-family: $font-heading;
       font-size: 1.15rem;
       font-weight: 700;
-      color: $navy;
+      color: var(--text-primary);
       margin: 0;
     }
 
@@ -593,14 +594,15 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
       justify-content: center;
       width: 32px; height: 32px;
       border-radius: 8px;
-      background: $off-white;
-      border: 1px solid $border;
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
       cursor: pointer;
       font-size: 1rem;
-      color: $text-muted;
+      filter: var(--btn-close-filter);
+      opacity: 0.75;
       transition: all 0.2s ease;
 
-      &:hover { background: $danger; border-color: $danger; color: $white; }
+      &:hover { opacity: 1; }
     }
   }
 
@@ -609,8 +611,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
     .project-full-description {
       font-size: 0.9rem;
-      color: $text-muted;
+      color: var(--text-muted);
       line-height: 1.7;
+      white-space: pre-line;
       margin-bottom: 1.5rem;
     }
 
@@ -621,7 +624,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
         font-family: $font-heading;
         font-size: 0.85rem;
         font-weight: 700;
-        color: $navy;
+        color: var(--text-primary);
         margin-bottom: 0.75rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -640,14 +643,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
         align-items: center;
         gap: 0.5rem;
         font-size: 0.85rem;
-        color: $text-muted;
+        color: var(--text-muted);
         padding: 0.5rem 0;
-        border-bottom: 1px solid $off-white;
+        border-bottom: 1px solid var(--border-color);
 
         &:last-child { border-bottom: none; }
 
         strong {
-          color: $navy;
+          color: var(--text-primary);
           font-weight: 600;
           min-width: 80px;
         }
@@ -660,7 +663,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     gap: 0.5rem;
     flex-wrap: wrap;
     padding: 1.25rem 1.75rem;
-    border-top: 1px solid $off-white;
+    border-top: 1px solid var(--border-color);
     justify-content: flex-end;
   }
 }
@@ -672,9 +675,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   border-radius: 5px;
   font-size: 0.7rem;
   font-weight: 500;
-  background: $off-white;
-  color: $text-muted;
-  border: 1px solid $border;
+  background: var(--bg-surface-alt);
+  color: var(--text-muted);
+  border: 1px solid var(--border-color);
   transition: all 0.15s ease;
 
   &.large {
@@ -684,9 +687,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   }
 
   &:hover {
-    background: color.adjust($blue, $lightness: 38%);
-    color: $blue;
-    border-color: color.adjust($blue, $lightness: 20%);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
   }
 }
 
@@ -705,9 +708,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   height: 38px;
   padding: 0 0.6rem;
   border-radius: 9px;
-  border: 1.5px solid $border;
-  background: $white;
-  color: $text;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-body);
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
@@ -717,17 +720,17 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    border-color: $blue;
-    color: $blue;
-    background: rgba($blue, 0.05);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   &.active {
-    background: $blue;
-    border-color: $blue;
-    color: $white;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
     font-weight: 700;
-    box-shadow: 0 3px 10px rgba($blue, 0.35);
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.35);
   }
 
   &:disabled {
@@ -738,7 +741,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 .page-info {
   font-size: 0.78rem;
-  color: $text-muted;
+  color: var(--text-muted);
   margin-left: 0.75rem;
 
   @media (max-width: 480px) {

@@ -12,9 +12,10 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Footer ──────────────────────────────────────────────────────
 .footer {
-  background: $navy;
+  background: var(--footer-bg);
   color: $text;
   position: relative;
+  transition: background-color 0.25s ease;
 
   &::before {
     content: '';

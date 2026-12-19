@@ -24,8 +24,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Section ─────────────────────────────────────────────────────
 .skills-section {
-  background: $off-white;
+  background: var(--bg-page);
   padding: 5rem 0;
+  transition: background-color 0.25s ease;
 
   @media (max-width: 992px) { padding: 4rem 0; }
   @media (max-width: 768px) { padding: 3rem 0; }
@@ -62,14 +63,14 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: clamp(1.75rem, 3.5vw, 2.4rem);
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
   }
 
   .section-subtitle {
     font-size: 0.95rem;
-    color: $text-muted;
+    color: var(--text-muted);
     max-width: 460px;
     margin: 0 auto;
     line-height: 1.6;
@@ -78,7 +79,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   .section-divider {
     width: 36px;
     height: 3px;
-    background: linear-gradient(90deg, $blue, $violet);
+    background: linear-gradient(90deg, var(--accent), var(--accent-violet));
     margin: 1.25rem auto 0;
     border-radius: 2px;
   }
@@ -113,23 +114,23 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .skill-category-card {
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 1.5rem;
   height: 100%;
   transition: all 0.25s ease;
 
   &:hover {
-    border-color: color.adjust($blue, $lightness: 22%);
-    box-shadow: 0 6px 28px rgba($navy, 0.07);
+    border-color: var(--accent-border);
+    box-shadow: 0 6px 28px var(--shadow-card);
     transform: translateY(-3px);
   }
 
   @media (max-width: 576px) { padding: 1.1rem; }
 
   // Staggered animation
-  @for $i from 1 through 6 {
+  @for $i from 1 through 7 {
     &:nth-child(#{$i}) {
       animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) #{$i * 0.06}s both;
     }
@@ -143,11 +144,11 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   gap: 0.65rem;
   padding-bottom: 0.9rem;
   margin-bottom: 1rem;
-  border-bottom: 1px solid $border;
+  border-bottom: 1px solid var(--border-color);
 
   .skill-category-icon {
     font-size: 1.15rem;
-    color: $blue;
+    color: var(--accent);
     flex-shrink: 0;
   }
 
@@ -155,7 +156,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: 0.9rem;
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     margin: 0;
     letter-spacing: -0.01em;
   }
@@ -183,7 +184,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 .skill-icon {
   font-size: 0.8rem;
-  color: $text-muted;
+  color: var(--text-muted);
   width: 14px;
   text-align: center;
 }
@@ -191,13 +192,13 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .skill-name {
   font-size: 0.82rem;
   font-weight: 500;
-  color: $text;
+  color: var(--text-body);
 }
 
 .skill-level {
   font-size: 0.72rem;
   font-weight: 700;
-  color: $blue;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -205,8 +206,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .skill-progress {
   height: 5px;
   border-radius: 99px;
-  background: $off-white;
-  border: 1px solid $border;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
   overflow: hidden;
 
   .progress-bar {
@@ -218,17 +219,21 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     &.progress-bar-frontend  { background: linear-gradient(90deg, #f43f5e, #fb7185); }
     &.progress-bar-backend   { background: linear-gradient(90deg, #10b981, #34d399); }
     &.progress-bar-database  { background: linear-gradient(90deg, $blue, #60a5fa); }
+    &.progress-bar-mobile    { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
     &.progress-bar-tools     { background: linear-gradient(90deg, $violet, #a78bfa); }
+    &.progress-bar-ai        { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+    &.progress-bar-gamedev   { background: linear-gradient(90deg, #ec4899, #f472b6); }
   }
 }
 
 // ─── Soft skills ─────────────────────────────────────────────────
 .soft-skills-section {
   margin-top: 2.5rem;
-  background: $white;
-  border: 1px solid $border;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
   padding: 2rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 
   @media (max-width: 576px) { padding: 1.25rem; }
 
@@ -236,7 +241,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
     font-family: $font-heading;
     font-size: 1.1rem;
     font-weight: 700;
-    color: $navy;
+    color: var(--text-primary);
     text-align: center;
     margin-bottom: 1.5rem;
     letter-spacing: -0.01em;
@@ -250,8 +255,8 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 }
 
 .soft-skill-card {
-  background: $off-white;
-  border: 1px solid $border;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 1rem 0.5rem;
   text-align: center;
@@ -260,17 +265,17 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   cursor: default;
 
   &:hover {
-    background: $white;
-    border-color: color.adjust($blue, $lightness: 22%);
+    background: var(--bg-surface);
+    border-color: var(--accent-border);
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba($navy, 0.06);
+    box-shadow: 0 4px 16px var(--shadow-card);
 
-    i { color: $blue; transform: scale(1.15); }
+    i { color: var(--accent); transform: scale(1.15); }
   }
 
   i {
     font-size: 1.4rem;
-    color: $text-muted;
+    color: var(--text-muted);
     margin-bottom: 0.5rem;
     display: block;
     transition: all 0.2s ease;
@@ -279,7 +284,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   h5 {
     font-size: 0.72rem;
     font-weight: 600;
-    color: $text;
+    color: var(--text-body);
     margin: 0;
     line-height: 1.3;
   }

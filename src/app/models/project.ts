@@ -7,6 +7,7 @@ export interface Project {
   technologies: string[];
   githubUrl: string;
   demoUrl: string | null;
+  linkedinUrl?: string;
   category: string;
   featured: boolean;
   startDate: Date;

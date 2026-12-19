@@ -4,20 +4,11 @@
       <span class="brand-text">Eya Gharbi</span>
     </a>
 
-    <button 
-      class="navbar-toggler" 
-      type="button" 
-      (click)="toggleMenu()"
-      [attr.aria-expanded]="isMenuOpen"
-      aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
     <div class="navbar-collapse collapse" [class.show]="isMenuOpen">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item" *ngFor="let item of navItems">
-          <a 
-            class="nav-link" 
+        <li class="nav-item" *ngFor="let item of navItems()">
+          <a
+            class="nav-link"
             [class.active]="isActive(item.id)"
             (click)="navigateTo(item)"
             style="cursor: pointer;">
@@ -27,8 +18,39 @@
         </li>
       </ul>
     </div>
+
+    <!-- Language & theme controls (always visible on desktop and mobile) -->
+    <div class="nav-controls">
+      <button
+        type="button"
+        class="nav-control-btn lang-btn"
+        (click)="toggleLanguage()"
+        [attr.aria-label]="i18n.t().nav.switchLangLabel"
+        [attr.title]="i18n.t().nav.switchLangLabel">
+        <i class="fas fa-globe"></i>
+        <span>{{ i18n.lang() === 'en' ? 'FR' : 'EN' }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="nav-control-btn theme-btn"
+        (click)="toggleTheme()"
+        [attr.aria-label]="theme.isDark() ? i18n.t().nav.switchThemeToLight : i18n.t().nav.switchThemeToDark"
+        [attr.title]="theme.isDark() ? i18n.t().nav.switchThemeToLight : i18n.t().nav.switchThemeToDark">
+        <i [class]="theme.isDark() ? 'fas fa-sun' : 'fas fa-moon'"></i>
+      </button>
+    </div>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      [attr.aria-label]="i18n.t().nav.toggleMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
   </div>
 </nav>
 
-<!-- Barre de progression du scroll -->
+<!-- Scroll progress bar -->
 <div class="nav-scroll-progress" [style.width.%]="getScrollProgress()"></div>

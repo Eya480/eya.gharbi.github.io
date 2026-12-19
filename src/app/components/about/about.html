@@ -1,67 +1,56 @@
 <section id="about" class="about-section section-padding">
   <div class="container">
 
-    <!-- En-tête -->
     <header class="section-header text-center mb-4">
-      <h2 class="section-title">À Propos de Moi</h2>
+      <h2 class="section-title">{{ i18n.t().about.title }}</h2>
       <div class="section-divider"></div>
     </header>
 
-    <!-- Navigation onglets -->
-    <nav class="about-tabs" aria-label="Sections à propos">
-      <button class="about-tab" [class.active]="activeSection === 'bio'"       (click)="setSection('bio')">
-        <i class="fas fa-user"></i><span>Bio</span>
+    <nav class="about-tabs" [attr.aria-label]="i18n.t().about.tabsAria">
+      <button class="about-tab" [class.active]="activeSection === 'bio'" (click)="setSection('bio')">
+        <i class="fas fa-user"></i><span>{{ i18n.t().about.tabBio }}</span>
       </button>
-      <button class="about-tab" [class.active]="activeSection === 'work'"      (click)="setSection('work')">
-        <i class="fas fa-briefcase"></i><span>Expériences</span>
+      <button class="about-tab" [class.active]="activeSection === 'work'" (click)="setSection('work')">
+        <i class="fas fa-briefcase"></i><span>{{ i18n.t().about.tabWork }}</span>
       </button>
       <button class="about-tab" [class.active]="activeSection === 'education'" (click)="setSection('education')">
-        <i class="fas fa-graduation-cap"></i><span>Formation</span>
+        <i class="fas fa-graduation-cap"></i><span>{{ i18n.t().about.tabEducation }}</span>
       </button>
     </nav>
 
-    <!-- ── Panneau BIO ─────────────────────────────────────────── -->
     @if (activeSection === 'bio') {
       <div class="tab-panel">
         <div class="bio-card">
-          <p class="bio-text">
-            Diplômée d'une <strong>Licence en Technologies de l'Informatique</strong> à l'<strong>ISET de Radès</strong>
-            et actuellement en <strong>1ère année cycle ingénieur à l'ISAMM</strong>.
-            Lors de mon PFE chez <strong>SolidWall Consulting</strong>, j'ai conçu <strong>SolidMaint</strong> —
-            une plateforme B2B de gestion de maintenance avec un module IA basé sur <strong>LLaMA 3.3 70B</strong>.
-            Je cherche à rejoindre une équipe ambitieuse pour contribuer à des projets à fort impact.
-          </p>
+          <p class="bio-text" [innerHTML]="i18n.t().about.bioHtml"></p>
 
           <ul class="bio-highlights">
-            <li><i class="fas fa-check"></i><span>Développement d'applications web full-stack modernes</span></li>
-            <li><i class="fas fa-check"></i><span>Conception d'API REST sécurisées et architectures évolutives</span></li>
-            <li><i class="fas fa-check"></i><span>Intégration de solutions basées sur l'intelligence artificielle</span></li>
-            <li><i class="fas fa-check"></i><span>Tests, optimisation des performances et bonnes pratiques DevOps</span></li>
+            @for (item of i18n.t().about.highlights; track item) {
+              <li><i class="fas fa-check"></i><span>{{ item }}</span></li>
+            }
           </ul>
 
           <div class="bio-actions">
             <button class="btn btn-primary" routerLink="/contact">
-              <i class="fas fa-paper-plane me-2"></i>Me Contacter
+              <i class="fas fa-paper-plane me-2"></i>{{ i18n.t().about.contactMe }}
             </button>
             <a href="assets/cv_EyaGHARBI.pdf" download class="btn btn-outline-primary">
-              <i class="fas fa-download me-2"></i>Télécharger CV
+              <i class="fas fa-download me-2"></i>{{ i18n.t().about.downloadCv }}
             </a>
           </div>
         </div>
       </div>
     }
 
-    <!-- ── Panneau EXPÉRIENCES ─────────────────────────────────── -->
     @if (activeSection === 'work') {
       <div class="tab-panel">
         <div class="timeline">
-          @for (exp of workExperiences; track exp.id) {
+          @for (exp of workExperiences(); track exp.id) {
             <article class="timeline-item work">
               <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
               <div class="timeline-content">
                 <div class="timeline-header">
                   <div>
-                    <span class="badge-work">Expérience</span>
+                    <span class="badge-work">{{ i18n.t().about.badgeWork }}</span>
                     <h4 class="timeline-title">{{ exp.title }}</h4>
                   </div>
                   <time class="timeline-period">{{ exp.period }}</time>
@@ -82,17 +71,16 @@
       </div>
     }
 
-    <!-- ── Panneau FORMATION ───────────────────────────────────── -->
     @if (activeSection === 'education') {
       <div class="tab-panel">
         <div class="timeline">
-          @for (exp of educationExperiences; track exp.id) {
+          @for (exp of educationExperiences(); track exp.id) {
             <article class="timeline-item education">
               <div class="timeline-dot"><i class="fas fa-graduation-cap"></i></div>
               <div class="timeline-content">
                 <div class="timeline-header">
                   <div>
-                    <span class="badge-edu">Formation</span>
+                    <span class="badge-edu">{{ i18n.t().about.badgeEdu }}</span>
                     <h4 class="timeline-title">{{ exp.title }}</h4>
                   </div>
                   <time class="timeline-period">{{ exp.period }}</time>
@@ -112,8 +100,6 @@
         </div>
       </div>
     }
-
-    <!-- ── Panneau STATS supprimé ── -->
 
   </div>
 </section>
