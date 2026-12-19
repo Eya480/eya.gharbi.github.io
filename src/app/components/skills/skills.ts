@@ -4,10 +4,11 @@ import { Portfolio } from '../../services/portfolio';
 import { TranslationService } from '../../services/translation.service';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-skills',
-  imports: [CommonModule],
+  imports: [CommonModule, ScrollRevealDirective],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
 })

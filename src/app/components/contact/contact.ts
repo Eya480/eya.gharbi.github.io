@@ -2,6 +2,7 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { TranslationService } from '../../services/translation.service';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 interface ContactInfo {
   icon: string;
@@ -13,7 +14,7 @@ interface ContactInfo {
 
 @Component({
   selector: 'app-contact',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, ScrollRevealDirective],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

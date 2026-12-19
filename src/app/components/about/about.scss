@@ -26,8 +26,9 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Section ─────────────────────────────────────────────────────
 .about-section {
-  background: var(--bg-page);
-  padding: 4rem 0 5rem;
+  background: var(--bg-surface);
+  padding: 5rem 0;
+  border-top: 1px solid var(--border-color);
   transition: background-color 0.25s ease;
 
   @media (max-width: 768px) { padding: 2.5rem 0 3.5rem; }

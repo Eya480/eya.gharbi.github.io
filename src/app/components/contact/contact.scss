@@ -24,9 +24,10 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 
 // ─── Section ─────────────────────────────────────────────────────
 .contact-section {
-  background: var(--bg-page);
+  background: var(--bg-surface);
   padding: 5rem 0;
   position: relative;
+  border-top: 1px solid var(--border-color);
   transition: background-color 0.25s ease;
 
   @media (max-width: 992px) { padding: 4rem 0; }
@@ -92,7 +93,6 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   height: fit-content;
   position: sticky;
   top: 5.5rem;
-  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 
   @media (max-width: 992px) {
@@ -294,7 +294,6 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   border: 1px solid var(--border-color);
   border-radius: 18px;
   padding: 2.25rem;
-  animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) 0.1s both;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 
   @media (max-width: 576px) { padding: 1.5rem; }

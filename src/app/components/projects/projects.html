@@ -1,13 +1,13 @@
 <section id="projects" class="projects-section section-padding">
   <div class="container">
-    <div class="section-header text-center mb-5">
+    <div class="section-header text-center mb-5" appScrollReveal>
       <h2 class="section-title">{{ i18n.t().projects.title }}</h2>
       <p class="section-subtitle">{{ i18n.t().projects.subtitle }}</p>
       <div class="section-divider"></div>
     </div>
 
     <!-- Filters & search -->
-    <div class="projects-controls mb-5">
+    <div class="projects-controls mb-5" appScrollReveal [revealDelay]="80">
       <div class="row g-3 align-items-end">
         <div class="col-lg-8">
           <div class="filter-buttons">
@@ -39,97 +39,98 @@
       </div>
     </div>
 
-    <!-- Featured projects -->
-    <div class="featured-projects mb-5" *ngIf="selectedCategory() === 'all' && !searchTerm().trim()">
-      <h3 class="featured-title mb-4">{{ i18n.t().projects.featuredTitle }}</h3>
-      <div class="row g-4">
-        <div class="col-12" *ngFor="let project of featuredProjects()">
-          <div class="featured-project-card">
-            <div class="row g-0">
-              <div class="col-md-6">
-                <div class="project-image-container">
-                  <img
-                    [src]="project.imageUrl"
-                    [alt]="project.title"
-                    class="project-image"
-                    (error)="onImageError($event)">
-                  <div class="project-overlay">
-                    <button class="btn-view-details" (click)="openProjectModal(project)">
-                      <i class="fas fa-eye me-2"></i>
-                      {{ i18n.t().projects.viewDetails }}
-                    </button>
-                  </div>
+    <!-- Featured projects (3 flagship cards, compact grid, zero duplicates) -->
+    <div class="featured-projects mb-5" *ngIf="showFeatured()">
+      <h3 class="featured-title mb-4" appScrollReveal>{{ i18n.t().projects.featuredTitle }}</h3>
+      <div class="featured-grid">
+        <div *ngFor="let project of featuredProjects(); let i = index" appScrollReveal [revealDelay]="i * 90">
+          <div class="project-card featured h-100">
+            <div class="project-card-header">
+              <div class="project-badges">
+                <span class="project-badge featured-badge">
+                  <i class="fas fa-star me-1"></i>
+                  {{ i18n.t().projects.featuredBadge }}
+                </span>
+                <span
+                  class="project-badge status-badge"
+                  [class]="getStatusBadgeClass(project.status)">
+                  {{ getStatusText(project.status) }}
+                </span>
+              </div>
+
+              <div class="project-image-container">
+                <img
+                  [src]="project.imageUrl"
+                  [alt]="project.title"
+                  class="project-image"
+                  (error)="onImageError($event)">
+                <div class="project-overlay">
+                  <button class="btn-view-details" (click)="openProjectModal(project)">
+                    <i class="fas fa-eye me-2"></i>
+                    {{ i18n.t().projects.viewDetails }}
+                  </button>
                 </div>
               </div>
-              <div class="col-md-6">
-                <div class="project-info">
-                  <div class="project-header">
-                    <span class="project-badge featured-badge">
-                      <i class="fas fa-star me-1"></i>
-                      {{ i18n.t().projects.featuredBadge }}
-                    </span>
-                    <span
-                      class="project-badge status-badge"
-                      [class]="getStatusBadgeClass(project.status)">
-                      {{ getStatusText(project.status) }}
-                    </span>
-                  </div>
+            </div>
 
-                  <h4 class="project-title">{{ project.title }}</h4>
-                  <p class="project-description">{{ project.description }}</p>
+            <div class="project-card-body">
+              <h4 class="project-title">{{ project.title }}</h4>
+              <p class="project-description">{{ project.description }}</p>
 
-                  <div class="technologies mb-3">
-                    <span
-                      *ngFor="let tech of project.technologies"
-                      class="tech-tag">
-                      {{ tech }}
-                    </span>
-                  </div>
+              <div class="technologies">
+                <span
+                  *ngFor="let tech of project.technologies.slice(0, 6)"
+                  class="tech-tag">
+                  {{ tech }}
+                </span>
+                <span *ngIf="project.technologies.length > 6" class="tech-tag">
+                  +{{ project.technologies.length - 6 }}
+                </span>
+              </div>
+            </div>
 
-                  <div class="project-meta">
-                    <div class="meta-item">
-                      <i class="fas fa-calendar me-2"></i>
-                      {{ project.startDate | date:'MMM yyyy':undefined:i18n.dateLocale() }}
-                      <span *ngIf="project.endDate"> - {{ project.endDate | date:'MMM yyyy':undefined:i18n.dateLocale() }}</span>
-                    </div>
-                  </div>
-
-                  <div class="project-actions">
-                    <a
-                      *ngIf="project.githubUrl && project.githubUrl.trim()"
-                      [href]="project.githubUrl"
-                      target="_blank"
-                      class="btn btn-secondary btn-sm me-2"
-                      rel="noopener noreferrer">
-                      <i class="fab fa-github me-1"></i>
-                      {{ i18n.t().projects.code }}
-                    </a>
-                    <a
-                      *ngIf="project.demoUrl"
-                      [href]="project.demoUrl"
-                      target="_blank"
-                      class="btn btn-primary btn-sm me-2"
-                      rel="noopener noreferrer">
-                      <i class="fas fa-external-link-alt me-1"></i>
-                      {{ i18n.t().projects.demo }}
-                    </a>
-                    <a
-                      *ngIf="project.linkedinUrl && project.linkedinUrl.trim()"
-                      [href]="project.linkedinUrl"
-                      target="_blank"
-                      class="btn btn-secondary btn-sm me-2"
-                      rel="noopener noreferrer">
-                      <i class="fab fa-linkedin me-1"></i>
-                      {{ i18n.t().projects.post }}
-                    </a>
-                    <button
-                      class="btn btn-outline-primary btn-sm"
-                      (click)="openProjectModal(project)">
-                      <i class="fas fa-info-circle me-1"></i>
-                      {{ i18n.t().projects.details }}
-                    </button>
-                  </div>
+            <div class="project-card-footer">
+              <div class="project-meta">
+                <div class="meta-item">
+                  <i class="fas fa-calendar me-1"></i>
+                  {{ project.startDate | date:'MMM yyyy':undefined:i18n.dateLocale() }}
                 </div>
+              </div>
+
+              <div class="project-actions">
+                <a
+                  *ngIf="project.githubUrl && project.githubUrl.trim()"
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  class="btn-icon"
+                  [attr.aria-label]="i18n.t().projects.ariaCode + ' ' + project.title"
+                  rel="noopener noreferrer">
+                  <i class="fab fa-github"></i>
+                </a>
+                <a
+                  *ngIf="project.demoUrl"
+                  [href]="project.demoUrl"
+                  target="_blank"
+                  class="btn-icon"
+                  [attr.aria-label]="i18n.t().projects.ariaDemo + ' ' + project.title"
+                  rel="noopener noreferrer">
+                  <i class="fas fa-external-link-alt"></i>
+                </a>
+                <a
+                  *ngIf="project.linkedinUrl && project.linkedinUrl.trim()"
+                  [href]="project.linkedinUrl"
+                  target="_blank"
+                  class="btn-icon"
+                  [attr.aria-label]="i18n.t().projects.ariaPost + ' ' + project.title"
+                  rel="noopener noreferrer">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <button
+                  class="btn-icon"
+                  (click)="openProjectModal(project)"
+                  [attr.aria-label]="i18n.t().projects.ariaDetails + ' ' + project.title">
+                  <i class="fas fa-info-circle"></i>
+                </button>
               </div>
             </div>
           </div>
@@ -138,11 +139,13 @@
     </div>
 
     <!-- Projects grid -->
-    <div class="projects-grid">
+    <div id="projects-grid-anchor" class="projects-grid">
       <div class="row g-4">
         <div
           class="col-xl-4 col-lg-6"
-          *ngFor="let project of pagedProjects()">
+          *ngFor="let project of pagedProjects(); let i = index"
+          appScrollReveal
+          [revealDelay]="(i % 3) * 70">
 
           <div class="project-card" [class.featured]="project.featured">
             <div class="project-card-header">

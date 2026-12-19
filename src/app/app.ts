@@ -1,43 +1,61 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, effect, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, effect, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { Navigation } from './components/navigation/navigation';
+import { Hero } from './components/hero/hero';
+import { About } from './components/about/about';
+import { Skills } from './components/skills/skills';
+import { Projects } from './components/projects/projects';
+import { Interests } from './components/interests/interests';
+import { Contact } from './components/contact/contact';
 import { Footer } from './components/footer/footer';
 import { ThemeService } from './services/theme.service';
 import { TranslationService } from './services/translation.service';
-import { Translations } from './i18n/types';
-import { filter } from 'rxjs';
+import { PORTFOLIO_SECTIONS, ScrollService, SectionId } from './services/scroll.service';
 
-type RouteKey = keyof Translations['meta']['routes'];
-
-//ng build --base-href "https://eya480.github.io/eya.gharbi.github.io/" && npx gh-pages -d dist/mon-portfolio
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, Navigation, Footer],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    Navigation,
+    Hero,
+    About,
+    Skills,
+    Projects,
+    Interests,
+    Contact,
+    Footer
+  ],
   template: `
     <app-navigation></app-navigation>
     <main role="main">
+      <app-hero></app-hero>
+      <app-about></app-about>
+      <app-skills></app-skills>
+      <app-projects></app-projects>
+      <app-interests></app-interests>
+      <app-contact></app-contact>
       <router-outlet></router-outlet>
     </main>
     <app-footer></app-footer>
   `,
   styleUrl: './app.scss'
 })
-export class App implements OnInit {
+export class App implements OnInit, AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly themeService = inject(ThemeService);
   private readonly i18n = inject(TranslationService);
-
-  private readonly activeRouteKey = signal<RouteKey>('home');
+  private readonly scrollService = inject(ScrollService);
 
   constructor() {
-    // Keep ThemeService initialized eagerly and update meta tags on lang/route changes
     void this.themeService.theme();
 
     effect(() => {
       const t = this.i18n.t();
-      const key = this.activeRouteKey();
-      const routeMeta = t.meta.routes[key];
+      const active = this.scrollService.activeSection();
+      const routeMeta = t.meta.routes[active];
 
       if (typeof document !== 'undefined') {
         document.title = routeMeta
@@ -59,24 +77,43 @@ export class App implements OnInit {
   }
 
   ngOnInit(): void {
-    this.syncRouteKey();
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
-        this.syncRouteKey();
-        window.scrollTo(0, 0);
+        this.scrollToRouteOrHash();
       });
   }
 
-  private syncRouteKey(): void {
+  ngAfterViewInit(): void {
+    this.scrollService.startSpy();
+    setTimeout(() => this.scrollToRouteOrHash(), 120);
+  }
+
+  ngOnDestroy(): void {
+    this.scrollService.stopSpy();
+  }
+
+  private scrollToRouteOrHash(): void {
+    if (typeof window === 'undefined') return;
+
+    const hash = window.location.hash.replace('#', '') as SectionId;
+    if (hash && PORTFOLIO_SECTIONS.includes(hash)) {
+      this.scrollService.scrollToSection(hash, false);
+      return;
+    }
+
     let child = this.router.routerState.snapshot.root.firstChild;
-    let routeKey: RouteKey = 'home';
+    let target: SectionId | null = null;
     while (child) {
-      if (child.data?.['routeKey']) {
-        routeKey = child.data['routeKey'] as RouteKey;
+      const key = child.data?.['routeKey'] as SectionId | undefined;
+      if (key && PORTFOLIO_SECTIONS.includes(key)) {
+        target = key;
       }
       child = child.firstChild;
     }
-    this.activeRouteKey.set(routeKey);
+
+    if (target && target !== 'home') {
+      this.scrollService.scrollToSection(target, true);
+    }
   }
 }

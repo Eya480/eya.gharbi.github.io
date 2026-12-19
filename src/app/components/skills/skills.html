@@ -1,6 +1,6 @@
 <section id="skills" class="skills-section section-padding">
   <div class="container">
-    <div class="section-header text-center mb-4">
+    <div class="section-header text-center mb-4" appScrollReveal>
       <h2 class="section-title">{{ i18n.t().skills.title }}</h2>
       <p class="section-subtitle">{{ i18n.t().skills.subtitle }}</p>
       <div class="section-divider"></div>
@@ -8,7 +8,7 @@
 
     <!-- Grille des compétences techniques - Compacte -->
     <div class="row g-3">
-      <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let category of categories">
+      <div class="col-lg-4 col-md-6 col-sm-12" *ngFor="let category of categories; let i = index" appScrollReveal [revealDelay]="(i % 3) * 80">
         <div class="skill-category-card">
           <div class="skill-category-header">
             <i class="skill-category-icon" [class]="getCategoryIcon(category)"></i>
@@ -45,7 +45,7 @@
     <!-- Compétences soft - Compactes -->
     <div class="row mt-4">
       <div class="col-12">
-        <div class="soft-skills-section">
+        <div class="soft-skills-section" appScrollReveal [revealDelay]="100">
           <h3 class="text-center mb-3">{{ i18n.t().skills.softSkillsTitle }}</h3>
           <div class="row g-2 justify-content-center">
             <div class="col-lg-2 col-md-3 col-sm-4 col-6" *ngFor="let softSkill of i18n.t().skills.softSkills">

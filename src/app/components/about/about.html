@@ -1,12 +1,12 @@
 <section id="about" class="about-section section-padding">
   <div class="container">
 
-    <header class="section-header text-center mb-4">
+    <header class="section-header text-center mb-4" appScrollReveal>
       <h2 class="section-title">{{ i18n.t().about.title }}</h2>
       <div class="section-divider"></div>
     </header>
 
-    <nav class="about-tabs" [attr.aria-label]="i18n.t().about.tabsAria">
+    <nav class="about-tabs" [attr.aria-label]="i18n.t().about.tabsAria" appScrollReveal [revealDelay]="80">
       <button class="about-tab" [class.active]="activeSection === 'bio'" (click)="setSection('bio')">
         <i class="fas fa-user"></i><span>{{ i18n.t().about.tabBio }}</span>
       </button>
@@ -19,7 +19,7 @@
     </nav>
 
     @if (activeSection === 'bio') {
-      <div class="tab-panel">
+      <div class="tab-panel" appScrollReveal [revealDelay]="140">
         <div class="bio-card">
           <p class="bio-text" [innerHTML]="i18n.t().about.bioHtml"></p>
 
@@ -30,7 +30,7 @@
           </ul>
 
           <div class="bio-actions">
-            <button class="btn btn-primary" routerLink="/contact">
+            <button class="btn btn-primary" (click)="scrollToContact()">
               <i class="fas fa-paper-plane me-2"></i>{{ i18n.t().about.contactMe }}
             </button>
             <a href="assets/cv_EyaGHARBI.pdf" download class="btn btn-outline-primary">

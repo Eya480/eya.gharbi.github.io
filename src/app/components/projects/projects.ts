@@ -4,16 +4,19 @@ import { FormsModule } from '@angular/forms';
 import { Project } from '../../models/project';
 import { Portfolio } from '../../services/portfolio';
 import { TranslationService } from '../../services/translation.service';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-projects',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ScrollRevealDirective],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
 export class Projects {
   private readonly portfolioService = inject(Portfolio);
   readonly i18n = inject(TranslationService);
+
+  private readonly flagshipIds = [12, 13, 10]; // SolidMaint, Escape Lab, Ordonna
 
   readonly categories = ['all', 'web', 'mobile', 'desktop', 'game'];
   readonly selectedCategory = signal<string>('all');
@@ -25,16 +28,25 @@ export class Projects {
 
   readonly allProjects = this.portfolioService.projects;
 
-  readonly featuredProjects = computed(() =>
-    this.allProjects().filter(project => project.featured)
+  readonly showFeatured = computed(() =>
+    this.selectedCategory() === 'all' && !this.searchTerm().trim()
   );
+
+  readonly featuredProjects = computed(() => {
+    const map = new Map(this.allProjects().map(p => [p.id, p]));
+    return this.flagshipIds
+      .map(id => map.get(id))
+      .filter((p): p is Project => !!p);
+  });
 
   readonly filteredProjects = computed(() => {
     const category = this.selectedCategory();
     const term = this.searchTerm().trim().toLowerCase();
     let list = this.allProjects();
 
-    if (category !== 'all') {
+    if (this.showFeatured()) {
+      list = list.filter(project => !this.flagshipIds.includes(project.id));
+    } else if (category !== 'all') {
       list = list.filter(project => project.category === category);
     }
 
@@ -77,7 +89,7 @@ export class Projects {
   goToPage(page: number): void {
     if (page < 1 || page > this.totalPages()) return;
     this.currentPage.set(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('projects-grid-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   getPages(): number[] {

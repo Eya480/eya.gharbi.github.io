@@ -1,7 +1,7 @@
 <section id="interests" class="interests-section section-padding">
   <div class="container">
 
-    <header class="section-header text-center mb-5">
+    <header class="section-header text-center mb-5" appScrollReveal>
       <span class="section-eyebrow">
         <i class="fas fa-heart me-1"></i>
         {{ i18n.t().interests.eyebrow }}
@@ -12,8 +12,8 @@
     </header>
 
     <div class="interests-grid">
-      @for (interest of i18n.t().interests.items; track interest.icon) {
-        <article class="interest-card" [style.--accent]="interest.color">
+      @for (interest of i18n.t().interests.items; track interest.icon; let i = $index) {
+        <article class="interest-card" [style.--accent]="interest.color" appScrollReveal [revealDelay]="(i % 3) * 80">
           <div class="interest-icon-wrapper">
             <i [class]="interest.icon + ' interest-icon'"></i>
           </div>

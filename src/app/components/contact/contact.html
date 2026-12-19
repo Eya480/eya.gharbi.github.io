@@ -1,6 +1,6 @@
 <section id="contact" class="contact-section section-padding">
   <div class="container">
-    <div class="section-header text-center mb-5">
+    <div class="section-header text-center mb-5" appScrollReveal>
       <h2 class="section-title">{{ i18n.t().contact.title }}</h2>
       <p class="section-subtitle">{{ i18n.t().contact.subtitle }}</p>
       <div class="section-divider"></div>
@@ -8,7 +8,7 @@
 
     <div class="row g-5">
       <!-- Contact sidebar -->
-      <div class="col-lg-4">
+      <div class="col-lg-4" appScrollReveal [revealDelay]="80">
         <div class="contact-info-sidebar">
           <div class="sidebar-header">
             <h3>{{ i18n.t().contact.sidebarTitle }}</h3>
@@ -67,7 +67,7 @@
       </div>
 
       <!-- Contact form -->
-      <div class="col-lg-8">
+      <div class="col-lg-8" appScrollReveal [revealDelay]="160">
         <div class="contact-form-container">
           <div class="form-header">
             <h3>{{ i18n.t().contact.formTitle }}</h3>

@@ -26,6 +26,7 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
 .skills-section {
   background: var(--bg-page);
   padding: 5rem 0;
+  border-top: 1px solid var(--border-color);
   transition: background-color 0.25s ease;
 
   @media (max-width: 992px) { padding: 4rem 0; }
@@ -128,13 +129,6 @@ $font-heading: 'Space Grotesk', 'Inter', sans-serif;
   }
 
   @media (max-width: 576px) { padding: 1.1rem; }
-
-  // Staggered animation
-  @for $i from 1 through 7 {
-    &:nth-child(#{$i}) {
-      animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) #{$i * 0.06}s both;
-    }
-  }
 }
 
 // ─── Card header ─────────────────────────────────────────────────

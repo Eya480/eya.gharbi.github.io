@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, effect, inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { TranslationService } from '../../services/translation.service';
+import { ScrollService, SectionId } from '../../services/scroll.service';
 
 @Component({
   selector: 'app-hero',
@@ -10,8 +10,8 @@ import { TranslationService } from '../../services/translation.service';
   styleUrls: ['./hero.scss'],
 })
 export class Hero implements OnInit, OnDestroy {
-  private readonly router = inject(Router);
   readonly i18n = inject(TranslationService);
+  private readonly scroll = inject(ScrollService);
 
   typedText = '';
   private phrases: string[] = [];
@@ -37,7 +37,7 @@ export class Hero implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.contentTimeout = setTimeout(() => {
       this.showContent = true;
-    }, 500);
+    }, 300);
   }
 
   ngOnDestroy(): void {
@@ -90,9 +90,7 @@ export class Hero implements OnInit, OnDestroy {
     this.imageLoaded = true;
   }
 
-  scrollTo(section: string): void {
-    this.router.navigate(['/' + section]).then(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  scrollTo(section: SectionId): void {
+    this.scroll.scrollToSection(section);
   }
 }

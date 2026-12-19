@@ -11,6 +11,9 @@
 :root,
 [data-theme='light'] {
   color-scheme: light;
+  --nav-h: 70px;
+  --container-max: min(1200px, 100%);
+  --gutter: clamp(1rem, 4vw, 2.5rem);
   --bg-page: #f8fafc;
   --bg-surface: #ffffff;
   --bg-surface-alt: #f8fafc;
@@ -136,8 +139,9 @@ body {
   line-height: 1.6;
   color: var(--text-body);
   background: var(--bg-page);
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
+  min-height: 100svh;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -165,27 +169,43 @@ img {
 
 // ─── Main layout ─────────────────────────────────────────────────
 main {
-  padding-top: 70px;
+  padding-top: var(--nav-h);
+}
+
+// Ensure anchored sections stop cleanly below the fixed navbar
+section[id] {
+  scroll-margin-top: var(--nav-h);
+}
+
+// ─── Scroll reveal animations ────────────────────────────────────
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.reveal-up    { transform: translateY(22px); }
+  &.reveal-left  { transform: translateX(-24px); }
+  &.reveal-right { transform: translateX(24px); }
+  &.reveal-scale { transform: scale(0.95); }
+
+  &.revealed {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 // ─── Container ───────────────────────────────────────────────────
 .container {
-  max-width: 1140px;
+  width: 100%;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1.5rem;
-
-  @media (max-width: 576px) {
-    padding: 0 1rem;
-  }
+  padding-inline: var(--gutter);
 }
 
 // ─── Section common ──────────────────────────────────────────────
 .section-padding {
-  padding: $section-padding;
-
-  @media (max-width: 992px) { padding: 4rem 0; }
-  @media (max-width: 768px) { padding: 3rem 0; }
-  @media (max-width: 576px) { padding: 2.5rem 0; }
+  padding-block: clamp(2.75rem, 6svh, 5.5rem);
 }
 
 // ─── Section header (shared) ─────────────────────────────────────
@@ -431,6 +451,11 @@ textarea:focus-visible {
 
 // ─── Reduced motion ──────────────────────────────────────────────
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

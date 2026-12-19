@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { TranslationService } from '../../services/translation.service';
+import { ScrollService, SectionId } from '../../services/scroll.service';
 
 interface SocialLink {
   icon: string;
@@ -12,7 +12,7 @@ interface SocialLink {
 
 interface QuickLink {
   label: string;
-  path: string;
+  sectionId: SectionId;
   icon: string;
 }
 
@@ -23,8 +23,8 @@ interface QuickLink {
   styleUrl: './footer.scss',
 })
 export class Footer {
-  private readonly router = inject(Router);
   readonly i18n = inject(TranslationService);
+  private readonly scroll = inject(ScrollService);
 
   currentYear = new Date().getFullYear();
 
@@ -38,12 +38,12 @@ export class Footer {
   readonly quickLinks = computed<QuickLink[]>(() => {
     const n = this.i18n.t().nav;
     return [
-      { label: n.home,      path: '/home',      icon: 'fas fa-home' },
-      { label: n.about,     path: '/about',     icon: 'fas fa-user' },
-      { label: n.skills,    path: '/skills',    icon: 'fas fa-code' },
-      { label: n.projects,  path: '/projects',  icon: 'fas fa-briefcase' },
-      { label: n.interests, path: '/interests', icon: 'fas fa-heart' },
-      { label: n.contact,   path: '/contact',   icon: 'fas fa-envelope' }
+      { label: n.home,      sectionId: 'home',      icon: 'fas fa-home' },
+      { label: n.about,     sectionId: 'about',     icon: 'fas fa-user' },
+      { label: n.skills,    sectionId: 'skills',    icon: 'fas fa-code' },
+      { label: n.projects,  sectionId: 'projects',  icon: 'fas fa-briefcase' },
+      { label: n.interests, sectionId: 'interests', icon: 'fas fa-heart' },
+      { label: n.contact,   sectionId: 'contact',   icon: 'fas fa-envelope' }
     ];
   });
 
@@ -52,13 +52,11 @@ export class Footer {
     phone: '+216 26 087 318'
   };
 
-  navigateTo(path: string): void {
-    this.router.navigate([path]).then(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+  navigateTo(sectionId: SectionId): void {
+    this.scroll.scrollToSection(sectionId);
   }
 
   scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.scroll.scrollToTop();
   }
 }

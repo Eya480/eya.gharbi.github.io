@@ -1,16 +1,18 @@
 import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { TranslationService } from '../../services/translation.service';
+import { ScrollService } from '../../services/scroll.service';
+import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
 
 @Component({
   selector: 'app-about',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, ScrollRevealDirective],
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })
 export class About {
   readonly i18n = inject(TranslationService);
+  private readonly scroll = inject(ScrollService);
 
   activeSection: 'bio' | 'work' | 'education' = 'bio';
 
@@ -28,5 +30,9 @@ export class About {
 
   getExperienceIcon(type: string): string {
     return type === 'work' ? 'fas fa-briefcase' : 'fas fa-graduation-cap';
+  }
+
+  scrollToContact(): void {
+    this.scroll.scrollToSection('contact');
   }
 }
